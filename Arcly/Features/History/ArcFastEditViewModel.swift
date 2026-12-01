@@ -103,7 +103,7 @@ final class ArcFastEditViewModel {
             among: fasts,
             now: now
         )
-        let duration = ArcDurationFormatter.short(draft.duration(at: now))
+        let duration = ArcDurationFormatter.sessionLength(draft.duration(at: now))
         let target = ArcDurationFormatter.short(draft.targetDuration)
         // A new entry is unsaved work from the start, so it shouldn't vanish on an accidental swipe.
         let hasChanges = mode == .create || draft != original
@@ -143,13 +143,22 @@ final class ArcFastEditViewModel {
         calendar.dateInterval(of: .minute, for: date)?.start ?? date
     }
 
+    private static func overlapMessage(for other: ArcFast) -> String {
+        let start = other.startDate.formatted(.dateTime.day().month(.abbreviated).hour().minute())
+        guard let endDate = other.endDate else {
+            return String(localized: "This overlaps your current fast, which started \(start).")
+        }
+        let end = endDate.formatted(.dateTime.day().month(.abbreviated).hour().minute())
+        return String(localized: "This overlaps the fast from \(start) to \(end).")
+    }
+
     private static func message(for error: ArcFastValidationError) -> String {
         switch error {
         case .startInFuture: String(localized: "Start can't be in the future.")
         case .endInFuture: String(localized: "End can't be in the future.")
         case .endNotAfterStart: String(localized: "End must be after start.")
         case .exceedsMaximumDuration: String(localized: "A fast can't be longer than 48 hours.")
-        case .overlapsAnotherFast: String(localized: "This overlaps another fast.")
+        case .overlapsAnotherFast(let other): overlapMessage(for: other)
         }
     }
 }

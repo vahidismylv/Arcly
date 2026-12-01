@@ -55,7 +55,7 @@ final class ArcCalendarView: UIView {
         weekdayStack.distribution = .fillEqually
         weekdayStack.isAccessibilityElement = false
         gridStack.axis = .vertical
-        gridStack.spacing = 2
+        gridStack.spacing = 0
 
         let stack = UIStackView(arrangedSubviews: [header, weekdayStack, gridStack])
         stack.axis = .vertical
@@ -130,7 +130,7 @@ private final class ArcCalendarDayControl: UIControl {
         let stack = UIStackView(arrangedSubviews: [label, marker])
         stack.axis = .vertical
         stack.alignment = .center
-        stack.spacing = 3
+        stack.spacing = 2
         stack.isUserInteractionEnabled = false
 
         for view in [background, stack] {
@@ -138,14 +138,14 @@ private final class ArcCalendarDayControl: UIControl {
             addSubview(view)
         }
         NSLayoutConstraint.activate([
-            heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
+            heightAnchor.constraint(greaterThanOrEqualToConstant: 42),
             background.centerXAnchor.constraint(equalTo: centerXAnchor),
             background.centerYAnchor.constraint(equalTo: centerYAnchor),
-            background.heightAnchor.constraint(equalTo: heightAnchor, constant: -4),
+            background.heightAnchor.constraint(equalTo: heightAnchor, constant: -2),
             background.widthAnchor.constraint(equalTo: background.heightAnchor),
             background.widthAnchor.constraint(lessThanOrEqualTo: widthAnchor),
             stack.centerXAnchor.constraint(equalTo: centerXAnchor),
-            stack.topAnchor.constraint(greaterThanOrEqualTo: topAnchor, constant: 6),
+            stack.topAnchor.constraint(greaterThanOrEqualTo: topAnchor, constant: 4),
             stack.centerYAnchor.constraint(equalTo: centerYAnchor, constant: 1)
         ])
 

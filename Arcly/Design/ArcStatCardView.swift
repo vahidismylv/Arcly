@@ -9,7 +9,7 @@ final class ArcStatCardView: UIView {
         backgroundColor = ArcColor.surface
         layer.cornerRadius = ArcRadius.card
         layer.cornerCurve = .continuous
-        layer.borderWidth = ArcBorder.width
+        layer.borderWidth = ArcBorder.hairline
         layer.borderColor = ArcColor.border.cgColor
 
         titleLabel.font = ArcFont.text(.footnote, weight: .medium)

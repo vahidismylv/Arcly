@@ -7,6 +7,8 @@ final class ArcSettingsView: UIView {
         subtitle: String(localized: "Show weight tracking in Progress")
     )
     let openSettingsButton = ArcButton(style: .secondary)
+    let remindersRow = ArcLinkRow(title: String(localized: "Reminders"), symbolName: "bell")
+    let introductionRow = ArcLinkRow(title: String(localized: "Introduction to Arcly"), symbolName: "info.circle")
 
     private let notificationTitleLabel = UILabel()
     private let notificationDetailLabel = UILabel()
@@ -34,15 +36,22 @@ final class ArcSettingsView: UIView {
     // MARK: - Layout
 
     private func setUpLayout() {
+        let weightCard = makeWeightCard()
+        let notificationsCard = makeNotificationsCard()
+        let remindersCard = ArcCardView.grouped([remindersRow])
         let stack = UIStackView(arrangedSubviews: [
             ArcSectionHeaderLabel(text: String(localized: "Weight")),
-            makeWeightCard(),
+            weightCard,
             ArcSectionHeaderLabel(text: String(localized: "Notifications")),
-            makeNotificationsCard()
+            notificationsCard,
+            remindersCard,
+            ArcSectionHeaderLabel(text: String(localized: "About Arcly")),
+            ArcCardView.grouped([introductionRow])
         ])
         stack.axis = .vertical
         stack.spacing = ArcSpacing.s
-        stack.setCustomSpacing(ArcSpacing.l, after: stack.arrangedSubviews[1])
+        stack.setCustomSpacing(ArcSpacing.l, after: weightCard)
+        stack.setCustomSpacing(ArcSpacing.l, after: remindersCard)
 
         let scrollView = UIScrollView()
         scrollView.translatesAutoresizingMaskIntoConstraints = false

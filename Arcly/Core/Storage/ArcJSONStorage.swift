@@ -6,6 +6,7 @@ nonisolated struct ArcJSONStorage: Sendable {
         case schedule
         case weight
         case preferences
+        case profile
     }
 
     private let directory: URL

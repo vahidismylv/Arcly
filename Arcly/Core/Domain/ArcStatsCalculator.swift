@@ -20,6 +20,8 @@ nonisolated struct ArcDailyFast: Equatable {
 
 nonisolated struct ArcWeightTrend: Equatable {
     let latest: ArcWeightEntry?
+    /// Where the window begins: the start of its first calendar day.
+    let periodStart: Date
     /// Entries inside the requested window, oldest first.
     let entries: [ArcWeightEntry]
     /// Kilograms gained (positive) or lost (negative) across the window.
@@ -33,7 +35,20 @@ nonisolated struct ArcStatsCalculator {
     let calendar: Calendar
 
     func periodSummary(for fasts: [ArcFast], days: Int, now: Date) -> ArcPeriodSummary {
-        let durations = finishedFasts(in: fasts, days: days, now: now).map { $0.duration(at: now) }
+        summary(of: finishedFasts(in: fasts, days: days, now: now), now: now)
+    }
+
+    /// Finished fasts that started in the calendar month containing `date`, as History groups them.
+    func monthSummary(for fasts: [ArcFast], containing date: Date, now: Date) -> ArcPeriodSummary {
+        guard let month = calendar.dateInterval(of: .month, for: date) else {
+            return ArcPeriodSummary(sessionCount: 0, averageDuration: nil)
+        }
+        let inMonth = fasts.filter { !$0.isActive && month.start <= $0.startDate && $0.startDate < month.end }
+        return summary(of: inMonth, now: now)
+    }
+
+    private func summary(of finished: [ArcFast], now: Date) -> ArcPeriodSummary {
+        let durations = finished.map { $0.duration(at: now) }
         return ArcPeriodSummary(
             sessionCount: durations.count,
             averageDuration: durations.isEmpty ? nil : durations.reduce(0, +) / Double(durations.count)
@@ -63,7 +78,7 @@ nonisolated struct ArcStatsCalculator {
         if let first = inWindow.first, let last = inWindow.last, inWindow.count > 1 {
             change = last.kilograms - first.kilograms
         }
-        return ArcWeightTrend(latest: chronological.last, entries: inWindow, change: change)
+        return ArcWeightTrend(latest: chronological.last, periodStart: start, entries: inWindow, change: change)
     }
 
     // MARK: - Window

@@ -21,7 +21,14 @@ final class ArcHistoryViewModel {
         let accessibilityLabel: String
     }
 
+    struct MonthSummary: Equatable {
+        let title: String
+        let value: String
+        let detail: String
+    }
+
     struct State: Equatable {
+        var monthSummary: MonthSummary?
         var monthTitle: String
         var canShowNextMonth: Bool
         var weekdaySymbols: [String]
@@ -145,8 +152,20 @@ final class ArcHistoryViewModel {
             session(for: $0, calendar: calendar, now: now)
         }
 
+        let summary = ArcStatsCalculator(calendar: calendar).monthSummary(for: fasts, containing: displayedMonth, now: now)
+        let monthName = displayedMonth.formatted(.dateTime.month(.wide))
+        let monthSummary = summary.averageDuration.map { average in
+            MonthSummary(
+                title: String(localized: "In \(monthName)"),
+                value: String(localized: "\(summary.sessionCount) sessions"),
+                detail: String(localized: "Average \(ArcDurationFormatter.sessionLength(average)) · finished sessions only")
+            )
+        }
+
         return State(
-            monthTitle: displayedMonth.formatted(.dateTime.month(.wide).year()),
+            monthSummary: monthSummary,
+            // Some languages write month names in lower case; as a title it starts with a capital.
+            monthTitle: Self.capitalizingFirstLetter(displayedMonth.formatted(.dateTime.month(.wide).year())),
             canShowNextMonth: displayedMonth < currentMonth,
             weekdaySymbols: activity.orderedWeekdaySymbols(calendar.veryShortStandaloneWeekdaySymbols),
             days: days,
@@ -180,7 +199,7 @@ final class ArcHistoryViewModel {
     }
 
     private static func session(for fast: ArcFast, calendar: Calendar, now: Date) -> Session {
-        let duration = ArcDurationFormatter.short(fast.duration(at: now))
+        let duration = ArcDurationFormatter.sessionLength(fast.duration(at: now))
         let statusText = switch fast.status {
         case .active: String(localized: "In progress")
         case .completed: String(localized: "Goal reached")
@@ -212,5 +231,9 @@ final class ArcHistoryViewModel {
             statusText: statusText,
             accessibilityLabel: String(localized: "\(duration) of \(goal) goal, \(timeRange), \(statusText)")
         )
+    }
+
+    private static func capitalizingFirstLetter(_ text: String) -> String {
+        text.prefix(1).uppercased() + text.dropFirst()
     }
 }

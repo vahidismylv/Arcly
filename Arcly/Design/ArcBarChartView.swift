@@ -25,6 +25,7 @@ final class ArcBarChartView: UIView {
         static let headroom = 1.15
         static let gridLineCount = 4
         static let goalLabelSpacing: CGFloat = 6
+        static let minimumVisibleBarHeight: CGFloat = 3
     }
 
     private let gridLayer = CAShapeLayer()
@@ -146,7 +147,11 @@ final class ArcBarChartView: UIView {
         let belowGoal = CGMutablePath()
         let goalMarks = CGMutablePath()
         for (index, bar) in model.bars.enumerated() {
-            let rect = barRect(at: index, value: bar.value, in: plot)
+            var rect = barRect(at: index, value: bar.value, in: plot)
+            // A few minutes would round to an invisible sliver and look like a missing day; the axis itself still starts at zero.
+            if bar.value > 0, rect.height < Metrics.minimumVisibleBarHeight {
+                rect = CGRect(x: rect.minX, y: plot.maxY - Metrics.minimumVisibleBarHeight, width: rect.width, height: Metrics.minimumVisibleBarHeight)
+            }
             if rect.height > 0 {
                 let radius = min(Metrics.maximumBarCornerRadius, rect.width / 2)
                 let path = UIBezierPath(

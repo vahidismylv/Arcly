@@ -22,23 +22,26 @@ final class ArcSettingsViewModel {
     @Published private(set) var state: State
 
     var onOpenSystemSettings: (() -> Void)?
-    var onFinish: (() -> Void)?
+    var onShowReminders: (() -> Void)?
+    var onShowIntroduction: (() -> Void)?
 
     private let store: ArcFastStore
     private let reminderScheduler: ArcReminderScheduler
-    private var cancellable: AnyCancellable?
+    private var cancellables = Set<AnyCancellable>()
 
     init(store: ArcFastStore, reminderScheduler: ArcReminderScheduler) {
         self.store = store
         self.reminderScheduler = reminderScheduler
         state = Self.makeState(preferences: store.preferences, access: .notRequested)
 
-        cancellable = store.$preferences
+        // @Published emits before the store's properties are assigned, so the emitted values are used directly.
+        store.$preferences
             .dropFirst()
             .sink { [weak self] preferences in
                 guard let self else { return }
                 state = Self.makeState(preferences: preferences, access: state.notificationAccess)
             }
+            .store(in: &cancellables)
         refreshNotificationAccess()
     }
 
@@ -61,12 +64,16 @@ final class ArcSettingsViewModel {
         store.updatePreferences(preferences)
     }
 
-    func openSystemSettings() {
-        onOpenSystemSettings?()
+    func showReminders() {
+        onShowReminders?()
     }
 
-    func done() {
-        onFinish?()
+    func showIntroduction() {
+        onShowIntroduction?()
+    }
+
+    func openSystemSettings() {
+        onOpenSystemSettings?()
     }
 
     // MARK: - State

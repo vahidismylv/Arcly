@@ -5,12 +5,14 @@ final class ArcHistoryViewController: UIViewController {
     private nonisolated enum Section: Hashable {
         case calendar
         case sessions
+        case summary
     }
 
     private nonisolated enum Item: Hashable {
         case calendar
         case session(ArcFast.ID)
         case empty
+        case summary
     }
 
     private typealias DataSource = UICollectionViewDiffableDataSource<Section, Item>
@@ -45,6 +47,7 @@ final class ArcHistoryViewController: UIViewController {
         super.viewDidLoad()
         title = String(localized: "History")
         collectionView.backgroundColor = ArcColor.background
+        collectionView.showsVerticalScrollIndicator = false
         collectionView.delegate = self
         _ = dataSource
         bindCalendar()
@@ -92,6 +95,10 @@ final class ArcHistoryViewController: UIViewController {
             newState.sessions.isEmpty ? [.empty] : newState.sessions.map { .session($0.id) },
             toSection: .sessions
         )
+        if newState.monthSummary != nil {
+            snapshot.appendSections([.summary])
+            snapshot.appendItems([.summary], toSection: .summary)
+        }
 
         // Rows keep their identity, so edited content and a changed month height are reconfigured in place.
         var changed: [Item] = []
@@ -100,6 +107,9 @@ final class ArcHistoryViewController: UIViewController {
         }
         if previous?.emptyMessage != newState.emptyMessage, newState.sessions.isEmpty {
             changed.append(.empty)
+        }
+        if previous?.monthSummary != newState.monthSummary {
+            changed.append(.summary)
         }
         let previousSessions = Dictionary(uniqueKeysWithValues: (previous?.sessions ?? []).map { ($0.id, $0) })
         for session in newState.sessions where previousSessions[session.id].map({ $0 != session }) ?? false {
@@ -122,6 +132,13 @@ final class ArcHistoryViewController: UIViewController {
                 let group = NSCollectionLayoutGroup.vertical(layoutSize: size, subitems: [NSCollectionLayoutItem(layoutSize: size)])
                 let layoutSection = NSCollectionLayoutSection(group: group)
                 layoutSection.contentInsets = NSDirectionalEdgeInsets(top: ArcSpacing.s, leading: 20, bottom: ArcSpacing.s, trailing: 20)
+                return layoutSection
+            case .summary:
+                var configuration = UICollectionLayoutListConfiguration(appearance: .plain)
+                configuration.backgroundColor = .clear
+                configuration.showsSeparators = false
+                let layoutSection = NSCollectionLayoutSection.list(using: configuration, layoutEnvironment: environment)
+                layoutSection.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 20, bottom: ArcSpacing.l, trailing: 20)
                 return layoutSection
             case .sessions:
                 var configuration = UICollectionLayoutListConfiguration(appearance: .plain)
@@ -157,9 +174,9 @@ final class ArcHistoryViewController: UIViewController {
         titleRow.alignment = .center
         titleRow.spacing = ArcSpacing.s
 
-        let stack = UIStackView(arrangedSubviews: [titleRow, ArcCardView(content: calendarView, insets: .uniform(ArcSpacing.s + 4))])
+        let stack = UIStackView(arrangedSubviews: [titleRow, ArcCardView(content: calendarView, insets: .uniform(ArcSpacing.s + 2))])
         stack.axis = .vertical
-        stack.spacing = ArcSpacing.m
+        stack.spacing = ArcSpacing.m - 4
         return stack
     }
 
@@ -180,20 +197,8 @@ final class ArcHistoryViewController: UIViewController {
         }
 
         let sessionRegistration = UICollectionView.CellRegistration<UICollectionViewListCell, ArcHistoryViewModel.Session> { cell, _, session in
-            // At accessibility sizes there's no room beside the duration, so the status moves under it.
-            let isLargeText = cell.traitCollection.preferredContentSizeCategory.isAccessibilityCategory
-            var content = Self.content(for: session)
-            if isLargeText {
-                content.secondaryText = "\(session.timeRange)\n\(session.statusText)"
-            }
-            cell.contentConfiguration = content
-            cell.preservesSuperviewLayoutMargins = false
-            cell.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 0, trailing: ArcSpacing.m)
-            cell.accessories = isLargeText ? [] : [.customView(configuration: .init(
-                customView: Self.statusView(for: session),
-                placement: .trailing(),
-                reservedLayoutWidth: .actual
-            ))]
+            cell.contentConfiguration = Self.content(for: session)
+            cell.accessories = [.disclosureIndicator(options: .init(tintColor: ArcColor.textTertiary))]
             cell.backgroundConfiguration = Self.cardBackground()
             cell.accessibilityLabel = session.accessibilityLabel
             cell.accessibilityHint = String(localized: "Opens the editor.")
@@ -208,6 +213,23 @@ final class ArcHistoryViewController: UIViewController {
             content.directionalLayoutMargins = .uniform(ArcSpacing.l)
             cell.contentConfiguration = content
             cell.backgroundConfiguration = Self.cardBackground()
+        }
+
+        // Informational only: there is no month screen to open, so the card has no chevron and can't be selected.
+        let summaryRegistration = UICollectionView.CellRegistration<UICollectionViewListCell, ArcHistoryViewModel.MonthSummary> { cell, _, summary in
+            var content = UIListContentConfiguration.subtitleCell()
+            content.text = summary.value
+            content.textProperties.font = ArcFont.text(.title3, weight: .semibold)
+            content.textProperties.color = ArcColor.textPrimary
+            content.secondaryText = "\(summary.title) · \(summary.detail)"
+            content.secondaryTextProperties.font = ArcFont.text(.footnote)
+            content.secondaryTextProperties.color = ArcColor.textSecondary
+            content.textToSecondaryTextVerticalPadding = ArcSpacing.xs
+            content.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 12, leading: ArcSpacing.m, bottom: 12, trailing: ArcSpacing.m)
+            cell.contentConfiguration = content
+            cell.backgroundConfiguration = Self.cardBackground()
+            cell.accessibilityLabel = "\(summary.title): \(summary.value). \(summary.detail)"
+            cell.accessibilityTraits = .staticText
         }
 
         let headerRegistration = UICollectionView.SupplementaryRegistration<UICollectionViewListCell>(
@@ -231,6 +253,11 @@ final class ArcHistoryViewController: UIViewController {
                     for: indexPath,
                     item: self?.state?.emptyMessage ?? ""
                 )
+            case .summary:
+                guard let summary = self?.state?.monthSummary else {
+                    return collectionView.dequeueConfiguredReusableCell(using: emptyRegistration, for: indexPath, item: "")
+                }
+                return collectionView.dequeueConfiguredReusableCell(using: summaryRegistration, for: indexPath, item: summary)
             }
         }
         source.supplementaryViewProvider = { collectionView, kind, indexPath in
@@ -270,42 +297,40 @@ final class ArcHistoryViewController: UIViewController {
         content.text = session.duration
         content.textProperties.font = ArcFont.digits(size: 20, weight: .semibold, relativeTo: .title3)
         content.textProperties.color = ArcColor.textPrimary
-        content.secondaryText = session.timeRange
-        content.secondaryTextProperties.font = ArcFont.text(.subheadline)
-        content.secondaryTextProperties.color = ArcColor.textSecondary
+        content.secondaryAttributedText = details(for: session)
+        content.secondaryTextProperties.numberOfLines = 0
         content.textToSecondaryTextVerticalPadding = ArcSpacing.xs
-        content.directionalLayoutMargins = NSDirectionalEdgeInsets(top: ArcSpacing.m - 2, leading: ArcSpacing.m, bottom: ArcSpacing.m - 2, trailing: ArcSpacing.xs)
+        content.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 12, leading: ArcSpacing.m, bottom: 12, trailing: ArcSpacing.xs)
         return content
     }
 
-    // Ending early is shown neutrally: a plain minus, never a checkmark or a warning colour.
-    private static func statusView(for session: ArcHistoryViewModel.Session) -> UIView {
+    // Ending early is shown neutrally: a plain minus in grey, never a checkmark or a warning colour.
+    private static func details(for session: ArcHistoryViewModel.Session) -> NSAttributedString {
         let (symbol, color): (String, UIColor) = switch session.status {
-        case .completed: ("checkmark.circle", ArcColor.accent)
+        case .completed: ("checkmark.circle.fill", ArcColor.accent)
         case .endedEarly: ("minus.circle", ArcColor.textSecondary)
         case .active: ("timer", ArcColor.accent)
         }
+        let rangeFont = ArcFont.text(.subheadline)
+        let statusFont = ArcFont.text(.subheadline, weight: .medium)
 
-        let icon = UIImageView(image: UIImage(systemName: symbol))
-        icon.tintColor = color
-        icon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(textStyle: .subheadline, scale: .medium)
-        icon.setContentHuggingPriority(.required, for: .horizontal)
-
-        let label = UILabel()
-        label.text = session.statusText
-        label.font = ArcFont.text(.footnote, weight: .medium, maximumPointSize: 22)
-        label.textColor = color
-        label.numberOfLines = 2
-        label.adjustsFontForContentSizeCategory = true
-
-        let stack = UIStackView(arrangedSubviews: [icon, label])
-        stack.spacing = ArcSpacing.xs + 2
-        stack.alignment = .center
-        stack.isAccessibilityElement = false
-        label.preferredMaxLayoutWidth = 96
-        label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-        stack.frame.size = stack.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize)
-        return stack
+        let text = NSMutableAttributedString(string: session.timeRange + "\n", attributes: [
+            .font: rangeFont,
+            .foregroundColor: ArcColor.textSecondary
+        ])
+        if let icon = UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(font: statusFont))?
+            .withTintColor(color, renderingMode: .alwaysOriginal) {
+            text.append(NSAttributedString(attachment: NSTextAttachment(image: icon)))
+            text.append(NSAttributedString(string: " "))
+        }
+        text.append(NSAttributedString(string: session.statusText, attributes: [
+            .font: statusFont,
+            .foregroundColor: color
+        ]))
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.lineSpacing = 4
+        text.addAttribute(.paragraphStyle, value: paragraph, range: NSRange(location: 0, length: text.length))
+        return text
     }
 
     private static func cardBackground() -> UIBackgroundConfiguration {
@@ -313,7 +338,7 @@ final class ArcHistoryViewController: UIViewController {
         background.backgroundColor = ArcColor.surface
         background.cornerRadius = ArcRadius.card - 2
         background.strokeColor = ArcColor.border
-        background.strokeWidth = ArcBorder.width
+        background.strokeWidth = ArcBorder.hairline
         return background
     }
 

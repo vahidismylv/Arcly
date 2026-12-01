@@ -6,7 +6,7 @@ final class ArcCardView: UIView {
         backgroundColor = ArcColor.surface
         layer.cornerRadius = ArcRadius.card
         layer.cornerCurve = .continuous
-        layer.borderWidth = ArcBorder.width
+        layer.borderWidth = ArcBorder.hairline
         layer.borderColor = ArcColor.border.cgColor
         clipsToBounds = true
 
@@ -30,4 +30,6 @@ extension NSDirectionalEdgeInsets {
     static func uniform(_ inset: CGFloat) -> NSDirectionalEdgeInsets {
         NSDirectionalEdgeInsets(top: inset, leading: inset, bottom: inset, trailing: inset)
     }
+
+    static let compactCard = NSDirectionalEdgeInsets(top: 12, leading: ArcSpacing.m, bottom: 12, trailing: ArcSpacing.m)
 }

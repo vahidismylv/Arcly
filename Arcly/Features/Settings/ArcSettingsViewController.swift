@@ -24,12 +24,13 @@ final class ArcSettingsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = String(localized: "Settings")
-        navigationItem.rightBarButtonItem = UIBarButtonItem(
-            systemItem: .done,
-            primaryAction: UIAction { [weak self] _ in self?.viewModel.done() }
-        )
         bindControls()
         bindViewModel()
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        navigationController?.setNavigationBarHidden(false, animated: animated)
     }
 
     private func bindControls() {
@@ -43,6 +44,15 @@ final class ArcSettingsViewController: UIViewController {
         toggle.addAction(UIAction { [weak self] _ in
             self?.viewModel.setWeightLogEnabled(toggle.isOn)
         }, for: .valueChanged)
+
+        contentView.remindersRow.addAction(
+            UIAction { [weak self] _ in self?.viewModel.showReminders() },
+            for: .touchUpInside
+        )
+        contentView.introductionRow.addAction(
+            UIAction { [weak self] _ in self?.viewModel.showIntroduction() },
+            for: .touchUpInside
+        )
 
         contentView.openSettingsButton.addAction(
             UIAction { [weak self] _ in self?.viewModel.openSystemSettings() },

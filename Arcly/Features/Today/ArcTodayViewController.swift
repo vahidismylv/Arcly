@@ -49,10 +49,6 @@ final class ArcTodayViewController: UIViewController {
             UIAction { [weak self] _ in self?.actionButtonTapped() },
             for: .primaryActionTriggered
         )
-        contentView.settingsButton.addAction(
-            UIAction { [weak self] _ in self?.viewModel.showSettings() },
-            for: .primaryActionTriggered
-        )
         contentView.protocolChip.addAction(
             UIAction { [weak self] _ in self?.viewModel.showSchedule() },
             for: .primaryActionTriggered
@@ -99,12 +95,12 @@ final class ArcTodayViewController: UIViewController {
 
     private func presentEndConfirmation() {
         let alert = UIAlertController(
-            title: String(localized: "End fast early?"),
+            title: String(localized: "End session early?"),
             message: viewModel.endConfirmationMessage,
             preferredStyle: .alert
         )
         alert.addAction(UIAlertAction(title: String(localized: "Keep Fasting"), style: .cancel))
-        alert.addAction(UIAlertAction(title: String(localized: "End Fast"), style: .destructive) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: String(localized: "End session"), style: .destructive) { [weak self] _ in
             self?.endFast()
         })
         present(alert, animated: true)

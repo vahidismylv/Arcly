@@ -6,6 +6,8 @@ final class ArcWeightLogViewController: UIViewController {
     private let textField = UITextField()
     private let unitLabel = UILabel()
     private let errorLabel = UILabel()
+    private let datePicker = UIDatePicker()
+    private let deleteButton = UIButton(type: .system)
     private var cancellables = Set<AnyCancellable>()
 
     private lazy var saveButton = UIBarButtonItem(
@@ -25,7 +27,7 @@ final class ArcWeightLogViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = String(localized: "Log Weight")
+        title = viewModel.state.title
         view.backgroundColor = ArcColor.background
         navigationItem.leftBarButtonItem = UIBarButtonItem(
             systemItem: .cancel,
@@ -33,10 +35,16 @@ final class ArcWeightLogViewController: UIViewController {
         )
         navigationItem.rightBarButtonItem = saveButton
         setUpLayout()
+        textField.text = viewModel.initialText
 
         textField.addAction(UIAction { [weak self] _ in
             self?.viewModel.setText(self?.textField.text ?? "")
         }, for: .editingChanged)
+        datePicker.addAction(UIAction { [weak self] _ in
+            guard let self else { return }
+            viewModel.setDate(datePicker.date)
+        }, for: .valueChanged)
+        deleteButton.addAction(UIAction { [weak self] _ in self?.confirmDelete() }, for: .primaryActionTriggered)
 
         viewModel.$state
             .removeDuplicates()
@@ -53,13 +61,35 @@ final class ArcWeightLogViewController: UIViewController {
         unitLabel.text = state.unitSymbol
         textField.attributedPlaceholder = NSAttributedString(
             string: state.placeholder,
-            attributes: [.foregroundColor: ArcColor.textSecondary]
+            attributes: [.foregroundColor: ArcColor.textTertiary]
         )
         textField.accessibilityValue = textField.text?.isEmpty == false ? "\(textField.text ?? "") \(state.unitSymbol)" : nil
+        datePicker.maximumDate = state.maximumDate
+        if datePicker.date != state.date {
+            datePicker.date = state.date
+        }
         errorLabel.text = state.errorMessage
         errorLabel.isHidden = state.errorMessage == nil
+        deleteButton.isHidden = !state.canDelete
         saveButton.isEnabled = state.canSave
+        // A half-typed entry shouldn't vanish on an accidental swipe down.
+        isModalInPresentation = state.hasChanges
     }
+
+    private func confirmDelete() {
+        let alert = UIAlertController(
+            title: String(localized: "Delete this entry?"),
+            message: String(localized: "This can't be undone."),
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: String(localized: "Cancel"), style: .cancel))
+        alert.addAction(UIAlertAction(title: String(localized: "Delete"), style: .destructive) { [weak self] _ in
+            self?.viewModel.delete()
+        })
+        present(alert, animated: true)
+    }
+
+    // MARK: - Layout
 
     private func setUpLayout() {
         textField.font = ArcFont.digits(size: 48, weight: .bold, relativeTo: .largeTitle, maximumPointSize: 64)
@@ -87,19 +117,64 @@ final class ArcWeightLogViewController: UIViewController {
         valueRow.spacing = ArcSpacing.s
         valueRow.alignment = .firstBaseline
 
-        let stack = UIStackView(arrangedSubviews: [valueRow, errorLabel])
-        stack.axis = .vertical
-        stack.alignment = .center
-        stack.spacing = ArcSpacing.m
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(stack)
+        let valueStack = UIStackView(arrangedSubviews: [valueRow, errorLabel])
+        valueStack.axis = .vertical
+        valueStack.alignment = .center
+        valueStack.spacing = ArcSpacing.s
 
+        let dateLabel = UILabel()
+        dateLabel.text = String(localized: "Measured")
+        dateLabel.font = ArcFont.text(.body)
+        dateLabel.textColor = ArcColor.textPrimary
+        dateLabel.numberOfLines = 0
+        dateLabel.adjustsFontForContentSizeCategory = true
+
+        datePicker.datePickerMode = .dateAndTime
+        datePicker.preferredDatePickerStyle = .compact
+        datePicker.tintColor = ArcColor.accent
+        datePicker.accessibilityLabel = dateLabel.text
+        datePicker.setContentHuggingPriority(.required, for: .horizontal)
+
+        let dateRow = UIStackView(arrangedSubviews: [dateLabel, datePicker])
+        dateRow.spacing = ArcSpacing.m
+        dateRow.alignment = .center
+        let dateCard = ArcCardView(content: dateRow, insets: .compactCard)
+
+        var deleteConfiguration = UIButton.Configuration.plain()
+        deleteConfiguration.attributedTitle = AttributedString(
+            String(localized: "Delete Entry"),
+            attributes: AttributeContainer([.font: ArcFont.text(.body, weight: .medium)])
+        )
+        deleteConfiguration.baseForegroundColor = ArcColor.error
+        deleteButton.configuration = deleteConfiguration
+        deleteButton.isHidden = true
+
+        let stack = UIStackView(arrangedSubviews: [valueStack, dateCard, deleteButton])
+        stack.axis = .vertical
+        stack.spacing = ArcSpacing.l
+        stack.setCustomSpacing(ArcSpacing.m, after: dateCard)
+
+        let scrollView = UIScrollView()
+        scrollView.keyboardDismissMode = .interactive
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(scrollView)
+        scrollView.addSubview(stack)
+
+        let guide = scrollView.contentLayoutGuide
         NSLayoutConstraint.activate([
-            stack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: ArcSpacing.l),
-            stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
-            stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
+            scrollView.topAnchor.constraint(equalTo: view.topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
+
+            guide.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor),
+            stack.topAnchor.constraint(equalTo: guide.topAnchor, constant: ArcSpacing.l),
+            stack.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: ArcSpacing.m),
+            stack.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -ArcSpacing.m),
+            stack.bottomAnchor.constraint(equalTo: guide.bottomAnchor, constant: -ArcSpacing.l),
             textField.widthAnchor.constraint(greaterThanOrEqualToConstant: 120),
-            errorLabel.widthAnchor.constraint(equalTo: stack.widthAnchor)
+            errorLabel.widthAnchor.constraint(equalTo: valueStack.widthAnchor)
         ])
     }
 }

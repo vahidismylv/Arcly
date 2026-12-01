@@ -32,6 +32,12 @@ enum ArcDurationFormatter {
         return shortFormatter.string(from: minutes * 60) ?? ""
     }
 
+    /// A finished session's length. Anything under a minute reads "<1m" rather than a misleading "0m";
+    /// the stored duration itself is never rounded.
+    static func sessionLength(_ interval: TimeInterval) -> String {
+        interval > 0 && interval < 60 ? String(localized: "<1m") : short(interval)
+    }
+
     /// "12 hours, 30 minutes" for VoiceOver.
     static func spoken(_ interval: TimeInterval) -> String {
         let minutes = (max(0, interval) / 60).rounded(.down)

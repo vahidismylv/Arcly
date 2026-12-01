@@ -8,9 +8,9 @@ final class ArcHorizonView: UIView {
         static let arcInsetRatio: CGFloat = 0.07
         static let arcPeakRatio: CGFloat = 0.84
         static let arcLift: CGFloat = 4
-        static let sunRatio: CGFloat = 0.15
-        static let dotRadius: CGFloat = 5.5
-        static let haloRadius: CGFloat = 11
+        static let sunRatio: CGFloat = 0.12
+        static let dotRadius: CGFloat = 5
+        static let haloRadius: CGFloat = 10
         static let animationDuration: CFTimeInterval = 0.8
     }
 
@@ -107,12 +107,12 @@ final class ArcHorizonView: UIView {
 
         arcTrackLayer.fillColor = nil
         arcTrackLayer.strokeColor = ArcColor.textSecondary.withAlphaComponent(0.35).cgColor
-        arcTrackLayer.lineWidth = 1.5
+        arcTrackLayer.lineWidth = 1
         arcTrackLayer.lineCap = .round
 
         arcProgressLayer.fillColor = nil
         arcProgressLayer.strokeColor = ArcColor.accent.cgColor
-        arcProgressLayer.lineWidth = 2
+        arcProgressLayer.lineWidth = 1.5
         arcProgressLayer.lineCap = .round
 
         haloLayer.fillColor = ArcColor.accent.withAlphaComponent(0.22).cgColor
@@ -163,12 +163,13 @@ final class ArcHorizonView: UIView {
         let halfChord = (right - left) / 2
         let radius = (halfChord * halfChord + sagitta * sagitta) / (2 * sagitta)
         let center = CGPoint(x: bounds.midX, y: chordY - sagitta + radius)
-        return Arc(
-            center: center,
-            radius: radius,
-            startAngle: atan2(chordY - center.y, left - center.x),
-            endAngle: atan2(chordY - center.y, right - center.x)
-        )
+        let startAngle = atan2(chordY - center.y, left - center.x)
+        var endAngle = atan2(chordY - center.y, right - center.x)
+        // In a tall view the arc is larger than a semicircle and atan2 wraps; keep travelling over the top.
+        if endAngle < startAngle {
+            endAngle += 2 * .pi
+        }
+        return Arc(center: center, radius: radius, startAngle: startAngle, endAngle: endAngle)
     }
 
     private var sunRise: CGFloat {
@@ -221,7 +222,8 @@ final class ArcHorizonView: UIView {
         haloLayer.position = point
         CATransaction.commit()
 
-        dotLayer.opacity = isActive ? 1 : 0.6
+        // At rest there's no progress to mark, so the point disappears rather than sitting at dawn.
+        dotLayer.opacity = isActive ? 1 : 0
         haloLayer.opacity = isActive ? 1 : 0
     }
 

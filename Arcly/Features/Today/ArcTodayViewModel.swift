@@ -27,12 +27,16 @@ final class ArcTodayViewModel {
         var dateText: String
         var protocolTitle: String
         var streakText: String?
+        /// Shown above the big figure when it isn't a running timer, e.g. "Next session".
+        var eyebrow: String?
         var timerMain: String
         var timerSeconds: String
+        var isTimerAccented: Bool
         var timerAccessibilityLabel: String
         var statusTitle: String
         var statusDetail: String
         var horizonProgress: Double
+        var horizonCaption: String?
         var details: [Detail]
         var week: [WeekDay]
         var weekAccessibilityValue: String
@@ -58,7 +62,6 @@ final class ArcTodayViewModel {
     }
 
     var onShowSchedule: (() -> Void)?
-    var onShowSettings: (() -> Void)?
     var onEditActiveFast: ((ArcFast.ID) -> Void)?
 
     private let store: ArcFastStore
@@ -118,9 +121,6 @@ final class ArcTodayViewModel {
         onShowSchedule?()
     }
 
-    func showSettings() {
-        onShowSettings?()
-    }
 
     func editActiveFastStart() {
         guard let fast = store.activeFast else { return }
@@ -156,12 +156,15 @@ final class ArcTodayViewModel {
             dateText: now.formatted(.dateTime.day().month(.wide)).uppercased(),
             protocolTitle: schedule.fastingProtocol.title,
             streakText: streak > 0 ? String(localized: "\(streak) days in a row") : nil,
+            eyebrow: nil,
             timerMain: "",
             timerSeconds: "",
+            isTimerAccented: false,
             timerAccessibilityLabel: "",
             statusTitle: "",
             statusDetail: "",
             horizonProgress: 0,
+            horizonCaption: nil,
             details: [],
             week: week,
             weekAccessibilityValue: weekDescription,
@@ -173,7 +176,7 @@ final class ArcTodayViewModel {
         } else if let lastFinished, let endDate = lastFinished.endDate {
             applyResting(after: lastFinished, endedAt: endDate, schedule: schedule, to: &state, now: now, calendar: calendar)
         } else {
-            applyFirstLaunch(schedule: schedule, to: &state)
+            applyFirstLaunch(schedule: schedule, to: &state, now: now, calendar: calendar)
         }
         return state
     }
@@ -219,29 +222,37 @@ final class ArcTodayViewModel {
         now: Date,
         calendar: Calendar
     ) {
-        let sinceLastFast = max(0, now.timeIntervalSince(endDate))
         state.phase = .resting
-        setTimer(sinceLastFast, on: &state)
-        state.timerAccessibilityLabel = String(localized: "\(ArcDurationFormatter.spoken(sinceLastFast)) since your last fast")
-        state.statusTitle = String(localized: "since your last fast")
+        applyNextSession(schedule: schedule, to: &state, now: now, calendar: calendar)
 
-        if let nextStart = nextScheduledStart(for: schedule, after: now, calendar: calendar) {
-            let when = ArcDateFormatter.relativeDayAndTime(nextStart, now: now, calendar: calendar)
-            state.statusDetail = String(localized: "Next fast: \(when)")
-        }
-
+        let sinceLastFast = max(0, now.timeIntervalSince(endDate))
+        state.horizonCaption = String(localized: "Since your last session · \(ArcDurationFormatter.sessionLength(sinceLastFast))")
         state.details = [
-            Detail(title: String(localized: "Last fast"), value: ArcDurationFormatter.short(fast.duration(at: now))),
+            Detail(title: String(localized: "Last session"), value: ArcDurationFormatter.sessionLength(fast.duration(at: now))),
             Detail(title: String(localized: "Ended"), value: ArcDateFormatter.relativeDayAndTime(endDate, now: now, calendar: calendar))
         ]
     }
 
-    private static func applyFirstLaunch(schedule: ArcSchedule, to state: inout State) {
+    // No invented numbers before the first session: only the real schedule the user has chosen.
+    private static func applyFirstLaunch(schedule: ArcSchedule, to state: inout State, now: Date, calendar: Calendar) {
         state.phase = .firstLaunch
-        setTimer(0, on: &state)
-        state.timerAccessibilityLabel = String(localized: "No fast yet")
-        state.statusTitle = String(localized: "Ready when you are")
-        state.statusDetail = String(localized: "Your goal: \(ArcDurationFormatter.short(schedule.fastingProtocol.fastingDuration))")
+        applyNextSession(schedule: schedule, to: &state, now: now, calendar: calendar)
+        state.eyebrow = String(localized: "Your first session")
+        state.horizonCaption = String(localized: "Goal: \(ArcDurationFormatter.short(schedule.fastingProtocol.fastingDuration))")
+    }
+
+    /// The next scheduled start is a plan, not an automatic start: the user still starts it by hand.
+    private static func applyNextSession(schedule: ArcSchedule, to state: inout State, now: Date, calendar: Calendar) {
+        state.eyebrow = String(localized: "Next session")
+        state.isTimerAccented = true
+        state.timerSeconds = ""
+        guard let nextStart = nextScheduledStart(for: schedule, after: now, calendar: calendar) else { return }
+
+        let time = ArcDateFormatter.time(nextStart)
+        let day = ArcDateFormatter.relativeDay(nextStart, now: now, calendar: calendar)
+        state.timerMain = time
+        state.statusTitle = day
+        state.timerAccessibilityLabel = String(localized: "Next session planned for \(day), \(time). You start it yourself.")
     }
 
     private static func setTimer(_ interval: TimeInterval, on state: inout State) {

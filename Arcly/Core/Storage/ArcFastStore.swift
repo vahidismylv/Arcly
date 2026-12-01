@@ -18,6 +18,10 @@ final class ArcFastStore {
         didSet { storage.save(preferences, to: .preferences) }
     }
 
+    @Published private(set) var profile: ArcProfile {
+        didSet { storage.save(profile, to: .profile) }
+    }
+
     private let storage: ArcJSONStorage
 
     init(directory: URL) {
@@ -26,6 +30,8 @@ final class ArcFastStore {
         schedule = storage.load(ArcSchedule.self, from: .schedule) ?? .default
         weightEntries = storage.load([ArcWeightEntry].self, from: .weight) ?? []
         preferences = storage.load(ArcPreferences.self, from: .preferences) ?? .default
+        // Installs from before the profile existed have no file; they simply start with an empty one.
+        profile = storage.load(ArcProfile.self, from: .profile) ?? .empty
     }
 
     var activeFast: ArcFast? {
@@ -80,10 +86,45 @@ final class ArcFastStore {
         self.preferences = preferences
     }
 
+    func updateProfile(_ profile: ArcProfile) {
+        self.profile = profile
+    }
+
+    var needsOnboarding: Bool {
+        !preferences.hasCompletedOnboarding && fasts.isEmpty
+    }
+
+    /// Applies everything the first launch collected in one go, so an unfinished setup never leaks
+    /// into the saved data. Picking a schedule only shapes future fasts; it never starts one.
+    func completeOnboarding(with result: ArcOnboardingResult) {
+        var schedule = schedule
+        schedule.fastingProtocol = result.fastingProtocol
+        schedule.fastingStartTime = result.startTime
+        self.schedule = schedule
+
+        profile = result.profile
+        if let entry = result.initialWeight {
+            addWeightEntry(entry)
+        }
+
+        var preferences = preferences
+        preferences.weightUnit = result.weightUnit
+        preferences.isWeightLogEnabled = preferences.isWeightLogEnabled || result.enablesWeightLog
+        preferences.hasCompletedOnboarding = true
+        self.preferences = preferences
+    }
+
     // MARK: - Weight
 
     func addWeightEntry(_ entry: ArcWeightEntry) {
         weightEntries = (weightEntries + [entry]).sorted { $0.date < $1.date }
+    }
+
+    func updateWeightEntry(_ entry: ArcWeightEntry) {
+        guard let index = weightEntries.firstIndex(where: { $0.id == entry.id }) else { return }
+        var updated = weightEntries
+        updated[index] = entry
+        weightEntries = updated.sorted { $0.date < $1.date }
     }
 
     func deleteWeightEntry(id: ArcWeightEntry.ID) {

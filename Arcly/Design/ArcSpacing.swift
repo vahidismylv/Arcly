@@ -9,10 +9,12 @@ enum ArcSpacing {
 }
 
 enum ArcRadius {
-    static let card: CGFloat = 18
+    static let card: CGFloat = 16
     static let control: CGFloat = 12
 }
 
 enum ArcBorder {
     static let width: CGFloat = 1
+    /// Card outlines stay light so the surfaces, not the lines, carry the structure.
+    static let hairline: CGFloat = 0.5
 }

@@ -5,7 +5,8 @@ nonisolated enum ArcFastValidationError: Error, Equatable {
     case endInFuture
     case endNotAfterStart
     case exceedsMaximumDuration
-    case overlapsAnotherFast
+    /// Carries the fast it collides with, so the message can say what to fix.
+    case overlapsAnotherFast(ArcFast)
 }
 
 nonisolated struct ArcFastValidator {
@@ -35,11 +36,11 @@ nonisolated struct ArcFastValidator {
         }
 
         // Touching boundaries are fine: one fast may end exactly when the next one starts.
-        let overlaps = fasts.contains { other in
+        let conflict = fasts.first { other in
             guard other.id != editingFastID else { return false }
             let otherEnd = other.endDate ?? now
             return start < otherEnd && other.startDate < effectiveEnd
         }
-        return overlaps ? .overlapsAnotherFast : nil
+        return conflict.map { .overlapsAnotherFast($0) }
     }
 }

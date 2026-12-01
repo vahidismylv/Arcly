@@ -19,7 +19,6 @@ final class ArcTodayCoordinator {
     func start() {
         let viewModel = ArcTodayViewModel(store: store, reminderScheduler: reminderScheduler)
         viewModel.onShowSchedule = { [weak self] in self?.showSchedule() }
-        viewModel.onShowSettings = { [weak self] in self?.showSettings() }
         viewModel.onEditActiveFast = { [weak self] id in self?.showStartEditor(forFastWithID: id) }
         navigationController.setViewControllers([ArcTodayViewController(viewModel: viewModel)], animated: false)
     }
@@ -46,19 +45,5 @@ final class ArcTodayCoordinator {
             sheet.prefersGrabberVisible = true
         }
         navigationController.present(editor, animated: true)
-    }
-
-    private func showSettings() {
-        let viewModel = ArcSettingsViewModel(store: store, reminderScheduler: reminderScheduler)
-        let settings = UINavigationController(rootViewController: ArcSettingsViewController(viewModel: viewModel))
-        viewModel.onFinish = { [weak settings] in
-            settings?.dismiss(animated: true)
-        }
-        viewModel.onOpenSystemSettings = {
-            guard let url = URL(string: UIApplication.openNotificationSettingsURLString) else { return }
-            UIApplication.shared.open(url)
-        }
-        settings.sheetPresentationController?.prefersGrabberVisible = true
-        navigationController.present(settings, animated: true)
     }
 }

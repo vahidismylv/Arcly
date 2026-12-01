@@ -1,17 +1,12 @@
 import UIKit
 
-/// Seven day markers for the current week. The meaning is also spelled out for VoiceOver
-/// and in the legend, so it never relies on colour alone.
+/// The current week, one marker per day. Each status has its own shape as well as colour,
+/// the legend spells them out, and VoiceOver reads the whole week as one sentence.
 final class ArcWeekStripView: UIView {
-    private enum Metrics {
-        static let markerWidth: CGFloat = 12
-        static let markerHeight: CGFloat = 26
-    }
-
     private let titleLabel = UILabel()
+    private let streakLabel = UILabel()
     private let daysStack = UIStackView()
     private let legendStack = UIStackView()
-    private let layoutStack = UIStackView()
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -19,37 +14,45 @@ final class ArcWeekStripView: UIView {
         titleLabel.text = String(localized: "Your week")
         titleLabel.font = ArcFont.text(.subheadline, weight: .semibold)
         titleLabel.textColor = ArcColor.textPrimary
-        titleLabel.adjustsFontForContentSizeCategory = true
 
-        daysStack.axis = .horizontal
-        daysStack.spacing = ArcSpacing.s + 2
+        streakLabel.font = ArcFont.text(.footnote, weight: .medium)
+        streakLabel.textColor = ArcColor.accent
+        streakLabel.textAlignment = .right
 
-        legendStack.axis = .vertical
-        legendStack.spacing = ArcSpacing.xs
-        legendStack.addArrangedSubview(makeLegendItem(status: .completed, text: String(localized: "Goal reached")))
-        legendStack.addArrangedSubview(makeLegendItem(status: .endedEarly, text: String(localized: "Ended early")))
+        for label in [titleLabel, streakLabel] {
+            label.numberOfLines = 0
+            label.adjustsFontForContentSizeCategory = true
+        }
 
-        let titleColumn = UIStackView(arrangedSubviews: [titleLabel, legendStack])
-        titleColumn.axis = .vertical
-        titleColumn.spacing = ArcSpacing.s
-        titleColumn.alignment = .leading
+        let header = UIStackView(arrangedSubviews: [titleLabel, streakLabel])
+        header.alignment = .firstBaseline
+        header.spacing = ArcSpacing.s
 
-        layoutStack.addArrangedSubview(titleColumn)
-        layoutStack.addArrangedSubview(daysStack)
-        layoutStack.spacing = ArcSpacing.m
-        layoutStack.translatesAutoresizingMaskIntoConstraints = false
-        addSubview(layoutStack)
+        daysStack.distribution = .fillEqually
+
+        legendStack.spacing = ArcSpacing.m - 4
+        legendStack.alignment = .center
+        legendStack.addArrangedSubview(makeLegendItem(.completed, text: String(localized: "Goal reached")))
+        legendStack.addArrangedSubview(makeLegendItem(.endedEarly, text: String(localized: "Ended early")))
+        legendStack.addArrangedSubview(makeLegendItem(.active, text: String(localized: "In progress")))
+        legendStack.addArrangedSubview(UIView())
+
+        let stack = UIStackView(arrangedSubviews: [header, daysStack, legendStack])
+        stack.axis = .vertical
+        stack.spacing = ArcSpacing.m - 4
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(stack)
 
         NSLayoutConstraint.activate([
-            layoutStack.topAnchor.constraint(equalTo: topAnchor),
-            layoutStack.leadingAnchor.constraint(equalTo: leadingAnchor),
-            layoutStack.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor),
-            layoutStack.bottomAnchor.constraint(equalTo: bottomAnchor)
+            stack.topAnchor.constraint(equalTo: topAnchor),
+            stack.leadingAnchor.constraint(equalTo: leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: trailingAnchor),
+            stack.bottomAnchor.constraint(equalTo: bottomAnchor)
         ])
-        daysStack.setContentHuggingPriority(.required, for: .horizontal)
-        updateAxis()
+
+        updateLegendAxis()
         registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (view: ArcWeekStripView, _: UITraitCollection) in
-            view.updateAxis()
+            view.updateLegendAxis()
         }
 
         isAccessibilityElement = true
@@ -61,79 +64,82 @@ final class ArcWeekStripView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
 
-    func configure(with days: [ArcTodayViewModel.WeekDay], accessibilityValue: String) {
-        self.accessibilityValue = accessibilityValue
+    func configure(with days: [ArcTodayViewModel.WeekDay], streakText: String?, accessibilityValue: String) {
+        streakLabel.text = streakText
+        streakLabel.isHidden = streakText == nil
+        self.accessibilityValue = [streakText, accessibilityValue].compactMap { $0 }.joined(separator: ". ")
+
         daysStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
         for day in days {
             daysStack.addArrangedSubview(makeDayView(day))
         }
     }
 
-    // Side by side at regular sizes; stacked when large text needs the width.
-    private func updateAxis() {
-        let isAccessibilitySize = traitCollection.preferredContentSizeCategory.isAccessibilityCategory
-        layoutStack.axis = isAccessibilitySize ? .vertical : .horizontal
-        layoutStack.alignment = isAccessibilitySize ? .leading : .center
-    }
-
     // MARK: - Views
 
     private func makeDayView(_ day: ArcTodayViewModel.WeekDay) -> UIView {
-        let marker = makeMarker(status: day.status, isFuture: day.isFuture)
+        let marker = Self.marker(for: day.status, isFuture: day.isFuture)
 
+        // Today is marked by its label, so it reads the same whatever its status is.
         let label = UILabel()
         label.text = day.symbol
         label.font = ArcFont.text(.caption1, weight: day.isToday ? .bold : .medium, maximumPointSize: 20)
-        label.textColor = day.isToday ? ArcColor.accent : ArcColor.textSecondary
+        label.textColor = day.isToday ? ArcColor.onAccent : (day.isFuture ? ArcColor.textTertiary : ArcColor.textSecondary)
         label.textAlignment = .center
         label.adjustsFontForContentSizeCategory = true
 
-        let column = UIStackView(arrangedSubviews: [marker, label])
+        let labelBackground = UIView()
+        labelBackground.backgroundColor = day.isToday ? ArcColor.accent : .clear
+        labelBackground.layer.cornerRadius = 9
+        label.translatesAutoresizingMaskIntoConstraints = false
+        labelBackground.addSubview(label)
+        NSLayoutConstraint.activate([
+            label.topAnchor.constraint(equalTo: labelBackground.topAnchor, constant: 1),
+            label.bottomAnchor.constraint(equalTo: labelBackground.bottomAnchor, constant: -1),
+            label.leadingAnchor.constraint(equalTo: labelBackground.leadingAnchor, constant: 7),
+            label.trailingAnchor.constraint(equalTo: labelBackground.trailingAnchor, constant: -7)
+        ])
+
+        let column = UIStackView(arrangedSubviews: [marker, labelBackground])
         column.axis = .vertical
         column.alignment = .center
-        column.spacing = ArcSpacing.s - 2
+        column.spacing = ArcSpacing.xs + 2
         return column
     }
 
-    private func makeMarker(status: ArcDayStatus, isFuture: Bool, height: CGFloat = Metrics.markerHeight) -> UIView {
-        let marker = UIView()
-        marker.layer.cornerRadius = Metrics.markerWidth / 2
-        marker.layer.cornerCurve = .continuous
-
-        switch status {
-        case .completed:
-            marker.backgroundColor = ArcColor.accent
-        case .endedEarly:
-            marker.backgroundColor = ArcColor.textTertiary
-        case .active:
-            marker.backgroundColor = ArcColor.accentMuted
-            marker.layer.borderWidth = 1.5
-            marker.layer.borderColor = ArcColor.accent.cgColor
-        case .none:
-            marker.backgroundColor = ArcColor.surfaceElevated
-            marker.alpha = isFuture ? 0.45 : 1
+    private static func marker(for status: ArcDayStatus, isFuture: Bool, pointSize: CGFloat = 22) -> UIImageView {
+        let (symbol, color): (String, UIColor) = switch status {
+        case .completed: ("checkmark.circle.fill", ArcColor.accent)
+        case .endedEarly: ("circle.fill", ArcColor.textTertiary)
+        case .active: ("circle.circle", ArcColor.accent)
+        case .none: ("circle", isFuture ? ArcColor.separator : ArcColor.textTertiary)
         }
-
-        marker.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            marker.widthAnchor.constraint(equalToConstant: Metrics.markerWidth),
-            marker.heightAnchor.constraint(equalToConstant: height)
-        ])
-        return marker
+        let view = UIImageView(image: UIImage(systemName: symbol))
+        view.tintColor = color
+        view.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: pointSize, weight: .regular)
+        view.contentMode = .scaleAspectFit
+        view.setContentHuggingPriority(.required, for: .vertical)
+        view.setContentHuggingPriority(.required, for: .horizontal)
+        return view
     }
 
-    private func makeLegendItem(status: ArcDayStatus, text: String) -> UIView {
-        let marker = makeMarker(status: status, isFuture: false, height: Metrics.markerWidth)
+    private func makeLegendItem(_ status: ArcDayStatus, text: String) -> UIView {
+        let marker = Self.marker(for: status, isFuture: false, pointSize: 11)
 
         let label = UILabel()
         label.text = text
-        label.font = ArcFont.text(.caption1)
+        label.font = ArcFont.text(.caption2)
         label.textColor = ArcColor.textSecondary
         label.adjustsFontForContentSizeCategory = true
 
         let item = UIStackView(arrangedSubviews: [marker, label])
-        item.spacing = ArcSpacing.s - 2
+        item.spacing = ArcSpacing.xs
         item.alignment = .center
         return item
+    }
+
+    private func updateLegendAxis() {
+        legendStack.axis = traitCollection.preferredContentSizeCategory.isAccessibilityCategory ? .vertical : .horizontal
+        legendStack.alignment = legendStack.axis == .vertical ? .leading : .center
     }
 }

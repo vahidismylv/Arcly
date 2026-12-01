@@ -14,13 +14,21 @@ final class ArcStatsViewModel {
         }
     }
 
-    struct Weight: Equatable {
-        let latest: String?
-        let lastEntry: String?
+    enum Weight: Equatable {
+        /// Weight tracking is off; the card only offers to turn it on.
+        case off
+        case noEntries
+        case entries(WeightSummary)
+    }
+
+    struct WeightSummary: Equatable {
+        let latest: String
+        let lastEntry: String
         let change: String?
-        let chartValues: [Double]
-        let emptyMessage: String?
-        let buttonTitle: String
+        let target: String?
+        let periodTitle: String
+        let chart: ArcLineChartModel?
+        let chartNote: String?
         let accessibilityValue: String
     }
 
@@ -33,12 +41,13 @@ final class ArcStatsViewModel {
         var chartCaption: String
         var chartAccessibilityValue: String
         var bestStreakValue: String
-        var weight: Weight?
+        var weight: Weight
     }
 
     @Published private(set) var state: State
 
     var onLogWeight: (() -> Void)?
+    var onShowWeightEntries: (() -> Void)?
 
     private let store: ArcFastStore
     private let calculator: ArcStatsCalculator
@@ -56,6 +65,7 @@ final class ArcStatsViewModel {
             fasts: store.fasts,
             weightEntries: store.weightEntries,
             preferences: store.preferences,
+            profile: store.profile,
             range: .week,
             calculator: calculator,
             streaks: streaks,
@@ -63,15 +73,15 @@ final class ArcStatsViewModel {
         )
 
         // @Published emits before the store's properties are assigned, so the emitted values are used directly.
-        cancellable = Publishers.CombineLatest3(store.$fasts, store.$weightEntries, store.$preferences)
+        cancellable = Publishers.CombineLatest4(store.$fasts, store.$weightEntries, store.$preferences, store.$profile)
             .dropFirst()
-            .sink { [weak self] fasts, weightEntries, preferences in
-                self?.update(fasts: fasts, weightEntries: weightEntries, preferences: preferences)
+            .sink { [weak self] fasts, weightEntries, preferences, profile in
+                self?.update(fasts: fasts, weightEntries: weightEntries, preferences: preferences, profile: profile)
             }
     }
 
     func refresh() {
-        update(fasts: store.fasts, weightEntries: store.weightEntries, preferences: store.preferences)
+        update(fasts: store.fasts, weightEntries: store.weightEntries, preferences: store.preferences, profile: store.profile)
     }
 
     func selectRange(_ range: Range) {
@@ -83,13 +93,24 @@ final class ArcStatsViewModel {
         onLogWeight?()
     }
 
+    func showWeightEntries() {
+        onShowWeightEntries?()
+    }
+
+    func enableWeightTracking() {
+        var preferences = store.preferences
+        preferences.isWeightLogEnabled = true
+        store.updatePreferences(preferences)
+    }
+
     // MARK: - State
 
-    private func update(fasts: [ArcFast], weightEntries: [ArcWeightEntry], preferences: ArcPreferences) {
+    private func update(fasts: [ArcFast], weightEntries: [ArcWeightEntry], preferences: ArcPreferences, profile: ArcProfile) {
         let newState = Self.makeState(
             fasts: fasts,
             weightEntries: weightEntries,
             preferences: preferences,
+            profile: profile,
             range: range,
             calculator: calculator,
             streaks: streaks,
@@ -104,6 +125,7 @@ final class ArcStatsViewModel {
         fasts: [ArcFast],
         weightEntries: [ArcWeightEntry],
         preferences: ArcPreferences,
+        profile: ArcProfile,
         range: Range,
         calculator: ArcStatsCalculator,
         streaks: ArcStreakCalculator,
@@ -117,7 +139,7 @@ final class ArcStatsViewModel {
         return State(
             range: range,
             sessionsValue: summary.sessionCount.formatted(),
-            averageValue: summary.averageDuration.map { ArcDurationFormatter.short($0) } ?? "—",
+            averageValue: summary.averageDuration.map { ArcDurationFormatter.sessionLength($0) } ?? "—",
             averageAccessibilityValue: summary.averageDuration.map { ArcDurationFormatter.spoken($0) }
                 ?? String(localized: "No finished fasts yet"),
             chart: chart,
@@ -128,9 +150,11 @@ final class ArcStatsViewModel {
                 ? weight(
                     from: calculator.weightTrend(for: weightEntries, days: range.rawValue, now: now),
                     unit: preferences.weightUnit,
-                    range: range
+                    target: profile.targetKilograms,
+                    range: range,
+                    now: now
                 )
-                : nil
+                : .off
         )
     }
 
@@ -187,32 +211,76 @@ final class ArcStatsViewModel {
     // MARK: - Weight
 
     // Weight is reported neutrally: a change is a fact, not a success or a failure.
-    private static func weight(from trend: ArcWeightTrend, unit: ArcWeightUnit, range: Range) -> Weight {
-        guard let latest = trend.latest else {
-            return Weight(
-                latest: nil,
-                lastEntry: nil,
-                change: nil,
-                chartValues: [],
-                emptyMessage: String(localized: "Log your first weight to see how it changes over time."),
-                buttonTitle: String(localized: "Log first weight"),
-                accessibilityValue: String(localized: "No entries yet")
-            )
-        }
+    static func weight(
+        from trend: ArcWeightTrend,
+        unit: ArcWeightUnit,
+        target: Double?,
+        range: Range,
+        now: Date
+    ) -> Weight {
+        guard let latest = trend.latest else { return .noEntries }
 
         let latestText = ArcWeightFormatter.weight(kilograms: latest.kilograms, unit: unit)
         let lastEntry = String(localized: "Last entry · \(ArcDateFormatter.shortDay(latest.date))")
         let change = trend.change.map {
             String(localized: "\(ArcWeightFormatter.change(kilograms: $0, unit: unit)) over \(range.title)")
         }
-        return Weight(
+        let targetText = target.map { target in
+            let targetWeight = ArcWeightFormatter.weight(kilograms: target, unit: unit)
+            let difference = abs(latest.kilograms - target)
+            guard difference >= 0.05 else { return String(localized: "Target \(targetWeight) · reached") }
+            let away = ArcWeightFormatter.weight(kilograms: difference, unit: unit)
+            return String(localized: "Target \(targetWeight) · \(away) from your latest entry")
+        }
+
+        let chartNote: String? = switch trend.entries.count {
+        case 0: String(localized: "No entries in the last \(range.title).")
+        case 1: String(localized: "One entry in this period. Add another to see the line.")
+        default: nil
+        }
+
+        return .entries(WeightSummary(
             latest: latestText,
             lastEntry: lastEntry,
             change: change,
-            chartValues: trend.entries.map { unit.value(fromKilograms: $0.kilograms) },
-            emptyMessage: nil,
-            buttonTitle: String(localized: "Log"),
-            accessibilityValue: [latestText, lastEntry, change].compactMap { $0 }.joined(separator: ", ")
+            target: targetText,
+            periodTitle: String(localized: "Last \(range.title)"),
+            chart: trend.entries.isEmpty ? nil : weightChart(for: trend, unit: unit, target: target, now: now),
+            chartNote: chartNote,
+            accessibilityValue: [latestText, lastEntry, change, targetText, chartNote].compactMap { $0 }.joined(separator: ", ")
+        ))
+    }
+
+    static func weightChart(for trend: ArcWeightTrend, unit: ArcWeightUnit, target: Double?, now: Date) -> ArcLineChartModel {
+        let values = trend.entries.map { unit.value(fromKilograms: $0.kilograms) }
+        var lower = values.min() ?? 0
+        var upper = values.max() ?? 0
+
+        // The target joins the scale only when it is close enough not to flatten the line into a strip.
+        let targetValue = target.map { unit.value(fromKilograms: $0) }
+        let reach = max(upper - lower, unit == .pounds ? 6 : 3)
+        if let targetValue, targetValue >= lower - reach, targetValue <= upper + reach {
+            lower = min(lower, targetValue)
+            upper = max(upper, targetValue)
+        }
+
+        // A little headroom, and at least a visible band so one or two equal entries don't sit on an edge.
+        let padding = max((upper - lower) * 0.15, unit == .pounds ? 1 : 0.5)
+        lower -= padding
+        upper += padding
+
+        let format: (Double) -> String = {
+            ArcWeightFormatter.weight(kilograms: unit.kilograms(from: $0), unit: unit)
+        }
+        return ArcLineChartModel(
+            points: zip(trend.entries, values).map { ArcLineChartModel.Point(date: $0.date, value: $1) },
+            dateRange: trend.periodStart...max(now, trend.periodStart),
+            valueRange: lower...upper,
+            target: targetValue,
+            upperLabel: format(upper),
+            lowerLabel: format(lower),
+            startLabel: ArcDateFormatter.shortDay(trend.periodStart),
+            endLabel: String(localized: "Today")
         )
     }
 }

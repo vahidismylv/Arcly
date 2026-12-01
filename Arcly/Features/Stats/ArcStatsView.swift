@@ -3,17 +3,26 @@ import UIKit
 final class ArcStatsView: UIView {
     let rangeControl: UISegmentedControl
     let logWeightButton = ArcButton(style: .outline)
+    let allEntriesButton = ArcButton(style: .chip)
+    let firstEntryButton = ArcButton(style: .secondary)
+    let enableWeightButton = ArcButton(style: .outline)
 
     private let sessionsCard = ArcStatCardView()
     private let averageCard = ArcStatCardView()
     private let metricsRow = UIStackView()
+    private let weightHeader = UIStackView()
     private let barChart = ArcBarChartView()
     private let chartCaptionLabel = UILabel()
     private lazy var weightCard = makeWeightCard()
+    private lazy var weightOffCard = makeWeightOffCard()
+    private let weightEntriesStack = UIStackView()
+    private let weightEmptyStack = UIStackView()
     private let latestWeightLabel = UILabel()
     private let lastEntryLabel = UILabel()
     private let weightChangeLabel = UILabel()
-    private let weightEmptyLabel = UILabel()
+    private let weightTargetLabel = UILabel()
+    private let weightPeriodLabel = UILabel()
+    private let weightNoteLabel = UILabel()
     private let weightChart = ArcLineChartView()
     private let bestStreakRow = ArcValueRow(title: String(localized: "Longest streak"), isInteractive: false)
 
@@ -48,10 +57,7 @@ final class ArcStatsView: UIView {
         chartCaptionLabel.text = state.chartCaption
         bestStreakRow.value = state.bestStreakValue
 
-        weightCard.isHidden = state.weight == nil
-        if let weight = state.weight {
-            configureWeight(weight)
-        }
+        configureWeight(state.weight)
     }
 
     // MARK: - Layout
@@ -78,6 +84,7 @@ final class ArcStatsView: UIView {
             metricsRow,
             makeDurationCard(),
             weightCard,
+            weightOffCard,
             ArcCardView(content: bestStreakRow, insets: .uniform(0))
         ])
         content.axis = .vertical
@@ -85,6 +92,7 @@ final class ArcStatsView: UIView {
         content.setCustomSpacing(ArcSpacing.m, after: titleLabel)
 
         let scrollView = UIScrollView()
+        scrollView.showsVerticalScrollIndicator = false
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         content.translatesAutoresizingMaskIntoConstraints = false
         addSubview(scrollView)
@@ -125,11 +133,16 @@ final class ArcStatsView: UIView {
     }
 
     private func makeWeightCard() -> UIView {
+        allEntriesButton.text = String(localized: "All entries")
+        logWeightButton.text = String(localized: "Log")
         logWeightButton.symbolName = "plus"
-        logWeightButton.setContentHuggingPriority(.required, for: .horizontal)
-        let header = UIStackView(arrangedSubviews: [ArcSectionHeaderLabel(text: String(localized: "Weight")), logWeightButton])
-        header.alignment = .center
-        header.spacing = ArcSpacing.s
+        for button in [allEntriesButton, logWeightButton] {
+            button.setContentHuggingPriority(.required, for: .horizontal)
+            button.setContentCompressionResistancePriority(.required, for: .horizontal)
+        }
+        let title = ArcSectionHeaderLabel(text: String(localized: "Weight"))
+        [title, allEntriesButton, logWeightButton].forEach(weightHeader.addArrangedSubview)
+        weightHeader.spacing = ArcSpacing.s
 
         latestWeightLabel.font = ArcFont.digits(size: 32, weight: .bold, relativeTo: .title1)
         latestWeightLabel.textColor = ArcColor.textPrimary
@@ -137,41 +150,130 @@ final class ArcStatsView: UIView {
         lastEntryLabel.textColor = ArcColor.textSecondary
         weightChangeLabel.font = ArcFont.text(.subheadline, weight: .medium)
         weightChangeLabel.textColor = ArcColor.textPrimary
-        weightEmptyLabel.font = ArcFont.text(.subheadline)
-        weightEmptyLabel.textColor = ArcColor.textSecondary
-        for label in [latestWeightLabel, lastEntryLabel, weightChangeLabel, weightEmptyLabel] {
+        weightTargetLabel.font = ArcFont.text(.subheadline)
+        weightTargetLabel.textColor = ArcColor.textSecondary
+        weightPeriodLabel.font = ArcFont.text(.caption1, weight: .semibold)
+        weightPeriodLabel.textColor = ArcColor.textSecondary
+        weightNoteLabel.font = ArcFont.text(.footnote)
+        weightNoteLabel.textColor = ArcColor.textSecondary
+        for label in [latestWeightLabel, lastEntryLabel, weightChangeLabel, weightTargetLabel, weightPeriodLabel, weightNoteLabel] {
             label.numberOfLines = 0
             label.adjustsFontForContentSizeCategory = true
         }
 
-        weightChart.heightAnchor.constraint(equalToConstant: 72).isActive = true
+        weightChart.heightAnchor.constraint(equalToConstant: 132).isActive = true
 
-        let stack = UIStackView(arrangedSubviews: [header, latestWeightLabel, lastEntryLabel, weightChangeLabel, weightChart, weightEmptyLabel])
+        let summary = UIStackView(arrangedSubviews: [latestWeightLabel, lastEntryLabel, weightChangeLabel, weightTargetLabel])
+        summary.axis = .vertical
+        summary.spacing = ArcSpacing.xs
+        summary.isAccessibilityElement = true
+        summary.accessibilityLabel = String(localized: "Weight")
+
+        weightEntriesStack.addArrangedSubview(summary)
+        weightEntriesStack.addArrangedSubview(weightPeriodLabel)
+        weightEntriesStack.addArrangedSubview(weightChart)
+        weightEntriesStack.addArrangedSubview(weightNoteLabel)
+        weightEntriesStack.axis = .vertical
+        weightEntriesStack.spacing = ArcSpacing.s
+        weightEntriesStack.setCustomSpacing(ArcSpacing.m, after: summary)
+
+        let emptyLabel = UILabel()
+        emptyLabel.text = String(localized: "Log your first weight to see how it changes over time.")
+        emptyLabel.font = ArcFont.text(.subheadline)
+        emptyLabel.textColor = ArcColor.textSecondary
+        emptyLabel.numberOfLines = 0
+        emptyLabel.adjustsFontForContentSizeCategory = true
+        firstEntryButton.text = String(localized: "Log first weight")
+        firstEntryButton.symbolName = "plus"
+        weightEmptyStack.addArrangedSubview(emptyLabel)
+        weightEmptyStack.addArrangedSubview(firstEntryButton)
+        weightEmptyStack.axis = .vertical
+        weightEmptyStack.spacing = ArcSpacing.m - 4
+
+        let stack = UIStackView(arrangedSubviews: [weightHeader, weightEntriesStack, weightEmptyStack])
         stack.axis = .vertical
-        stack.spacing = ArcSpacing.xs
-        stack.setCustomSpacing(ArcSpacing.s, after: header)
-        stack.setCustomSpacing(ArcSpacing.m - 4, after: weightChangeLabel)
+        stack.spacing = ArcSpacing.m - 4
         let card = ArcCardView(content: stack)
         card.isHidden = true
         return card
     }
 
+    private func makeWeightOffCard() -> UIView {
+        let icon = UIImageView(image: UIImage(systemName: "scalemass"))
+        icon.tintColor = ArcColor.accent
+        icon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(textStyle: .title3)
+        icon.setContentHuggingPriority(.required, for: .horizontal)
+
+        let titleLabel = UILabel()
+        titleLabel.text = String(localized: "Track weight")
+        titleLabel.font = ArcFont.text(.headline, weight: .semibold)
+        titleLabel.textColor = ArcColor.textPrimary
+        let detailLabel = UILabel()
+        detailLabel.text = String(localized: "Log measurements and see how they change. Optional.")
+        detailLabel.font = ArcFont.text(.footnote)
+        detailLabel.textColor = ArcColor.textSecondary
+        for label in [titleLabel, detailLabel] {
+            label.numberOfLines = 0
+            label.adjustsFontForContentSizeCategory = true
+        }
+
+        let labels = UIStackView(arrangedSubviews: [titleLabel, detailLabel])
+        labels.axis = .vertical
+        labels.spacing = 2
+
+        enableWeightButton.text = String(localized: "Turn on")
+        enableWeightButton.accessibilityLabel = String(localized: "Turn on weight tracking")
+        enableWeightButton.setContentHuggingPriority(.required, for: .horizontal)
+        enableWeightButton.setContentCompressionResistancePriority(.required, for: .horizontal)
+
+        let row = UIStackView(arrangedSubviews: [icon, labels, enableWeightButton])
+        row.alignment = .center
+        row.spacing = ArcSpacing.m - 4
+        let card = ArcCardView(content: row, insets: .compactCard)
+        card.isHidden = true
+        return card
+    }
+
     private func configureWeight(_ weight: ArcStatsViewModel.Weight) {
-        logWeightButton.text = weight.buttonTitle
-        latestWeightLabel.text = weight.latest
-        latestWeightLabel.isHidden = weight.latest == nil
-        latestWeightLabel.accessibilityValue = weight.accessibilityValue
-        lastEntryLabel.text = weight.lastEntry
-        lastEntryLabel.isHidden = weight.lastEntry == nil
-        weightChangeLabel.text = weight.change
-        weightChangeLabel.isHidden = weight.change == nil
-        weightEmptyLabel.text = weight.emptyMessage
-        weightEmptyLabel.isHidden = weight.emptyMessage == nil
-        weightChart.configure(with: weight.chartValues)
-        weightChart.isHidden = weight.chartValues.count < 2
+        weightOffCard.isHidden = weight != .off
+        weightCard.isHidden = weight == .off
+
+        switch weight {
+        case .off:
+            return
+        case .noEntries:
+            weightEntriesStack.isHidden = true
+            weightEmptyStack.isHidden = false
+            allEntriesButton.isHidden = true
+            logWeightButton.isHidden = true
+        case .entries(let summary):
+            weightEntriesStack.isHidden = false
+            weightEmptyStack.isHidden = true
+            allEntriesButton.isHidden = false
+            logWeightButton.isHidden = false
+
+            latestWeightLabel.text = summary.latest
+            lastEntryLabel.text = summary.lastEntry
+            weightChangeLabel.text = summary.change
+            weightChangeLabel.isHidden = summary.change == nil
+            weightTargetLabel.text = summary.target
+            weightTargetLabel.isHidden = summary.target == nil
+            weightEntriesStack.arrangedSubviews.first?.accessibilityValue = summary.accessibilityValue
+            weightPeriodLabel.text = summary.periodTitle.uppercased()
+            weightPeriodLabel.accessibilityLabel = summary.periodTitle
+            weightChart.isHidden = summary.chart == nil
+            if let chart = summary.chart {
+                weightChart.configure(with: chart)
+            }
+            weightNoteLabel.text = summary.chartNote
+            weightNoteLabel.isHidden = summary.chartNote == nil
+        }
     }
 
     private func updateMetricsAxis() {
-        metricsRow.axis = traitCollection.preferredContentSizeCategory.isAccessibilityCategory ? .vertical : .horizontal
+        let isLarge = traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        metricsRow.axis = isLarge ? .vertical : .horizontal
+        weightHeader.axis = isLarge ? .vertical : .horizontal
+        weightHeader.alignment = isLarge ? .leading : .center
     }
 }

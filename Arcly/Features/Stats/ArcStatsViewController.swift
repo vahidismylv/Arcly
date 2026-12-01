@@ -32,8 +32,15 @@ final class ArcStatsViewController: UIViewController {
             viewModel.selectRange(ranges[rangeControl.selectedSegmentIndex])
         }, for: .valueChanged)
 
-        contentView.logWeightButton.addAction(
-            UIAction { [weak self] _ in self?.viewModel.logWeight() },
+        for button in [contentView.logWeightButton, contentView.firstEntryButton] {
+            button.addAction(UIAction { [weak self] _ in self?.viewModel.logWeight() }, for: .primaryActionTriggered)
+        }
+        contentView.allEntriesButton.addAction(
+            UIAction { [weak self] _ in self?.viewModel.showWeightEntries() },
+            for: .primaryActionTriggered
+        )
+        contentView.enableWeightButton.addAction(
+            UIAction { [weak self] _ in self?.viewModel.enableWeightTracking() },
             for: .primaryActionTriggered
         )
 
@@ -49,6 +56,7 @@ final class ArcStatsViewController: UIViewController {
     // Day buckets depend on the current date, so they are recomputed whenever the tab comes back.
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: animated)
         viewModel.refresh()
     }
 }
