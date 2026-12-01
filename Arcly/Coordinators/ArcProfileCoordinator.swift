@@ -43,6 +43,9 @@ final class ArcProfileCoordinator {
         let viewModel = ArcSettingsViewModel(store: store, reminderScheduler: reminderScheduler)
         viewModel.onShowReminders = { [weak self] in self?.showSchedule() }
         viewModel.onShowIntroduction = { [weak self] in self?.showIntroduction() }
+        viewModel.onOpenLanguageSettings = { [weak self] in
+            self?.push(ArcLanguageViewController(viewModel: ArcLanguageViewModel()))
+        }
         viewModel.onOpenSystemSettings = {
             guard let url = URL(string: UIApplication.openNotificationSettingsURLString) else { return }
             UIApplication.shared.open(url)

@@ -8,6 +8,7 @@ final class ArcSettingsView: UIView {
     )
     let openSettingsButton = ArcButton(style: .secondary)
     let remindersRow = ArcLinkRow(title: String(localized: "Reminders"), symbolName: "bell")
+    let languageRow = ArcLinkRow(title: String(localized: "Language"), symbolName: "globe")
     let introductionRow = ArcLinkRow(title: String(localized: "Introduction to Arcly"), symbolName: "info.circle")
 
     private let notificationTitleLabel = UILabel()
@@ -40,6 +41,8 @@ final class ArcSettingsView: UIView {
         let notificationsCard = makeNotificationsCard()
         let remindersCard = ArcCardView.grouped([remindersRow])
         let stack = UIStackView(arrangedSubviews: [
+            ArcSectionHeaderLabel(text: String(localized: "App")),
+            ArcCardView.grouped([languageRow]),
             ArcSectionHeaderLabel(text: String(localized: "Weight")),
             weightCard,
             ArcSectionHeaderLabel(text: String(localized: "Notifications")),
@@ -50,6 +53,7 @@ final class ArcSettingsView: UIView {
         ])
         stack.axis = .vertical
         stack.spacing = ArcSpacing.s
+        stack.setCustomSpacing(ArcSpacing.l, after: stack.arrangedSubviews[1])
         stack.setCustomSpacing(ArcSpacing.l, after: weightCard)
         stack.setCustomSpacing(ArcSpacing.l, after: remindersCard)
 

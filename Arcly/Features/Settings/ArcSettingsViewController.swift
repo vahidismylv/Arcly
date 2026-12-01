@@ -49,6 +49,11 @@ final class ArcSettingsViewController: UIViewController {
             UIAction { [weak self] _ in self?.viewModel.showReminders() },
             for: .touchUpInside
         )
+        contentView.languageRow.value = viewModel.languageName
+        contentView.languageRow.addAction(
+            UIAction { [weak self] _ in self?.viewModel.openLanguageSettings() },
+            for: .touchUpInside
+        )
         contentView.introductionRow.addAction(
             UIAction { [weak self] _ in self?.viewModel.showIntroduction() },
             for: .touchUpInside

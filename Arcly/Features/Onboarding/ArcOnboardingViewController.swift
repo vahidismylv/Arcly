@@ -198,8 +198,8 @@ final class ArcOnboardingViewController: UIViewController {
         stepper.maximumValue = Double(viewModel.customHoursRange.upperBound)
         stepper.addAction(UIAction { [weak self] _ in self?.viewModel.setCustomHours(Int(stepper.value)) }, for: .valueChanged)
 
-        let picker = startTimeView.picker
-        picker.addAction(UIAction { [weak self] _ in self?.viewModel.setStartTime(picker.date) }, for: .valueChanged)
+        let dial = startTimeView.dial
+        dial.addAction(UIAction { [weak self] _ in self?.viewModel.setStartMinutes(dial.startMinutes) }, for: .valueChanged)
     }
 
     private func bindText(_ field: UITextField, update: @escaping (ArcOnboardingViewModel, String) -> Void) {

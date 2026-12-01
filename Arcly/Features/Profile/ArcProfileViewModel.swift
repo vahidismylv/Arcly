@@ -16,6 +16,7 @@ final class ArcProfileViewModel {
         var ageError: String?
         var targetError: String?
         var startingWeight: String?
+        var photo: Data?
         /// Every filled field makes sense, so Done can apply the draft.
         var isValid: Bool
         var hasChanges: Bool
@@ -36,10 +37,14 @@ final class ArcProfileViewModel {
     private var heightText: String
     private var ageText: String
     private var targetText: String
+    private let originalPhoto: Data?
+    private var photo: Data?
 
     init(store: ArcFastStore) {
         self.store = store
         original = store.profile
+        originalPhoto = store.profilePhoto
+        photo = store.profilePhoto
         let weightUnit = store.preferences.weightUnit
         // Height follows the weight unit: metric users get centimetres, imperial users inches.
         let heightUnit: UnitLength = weightUnit == .pounds ? .inches : .centimeters
@@ -88,6 +93,12 @@ final class ArcProfileViewModel {
         updateState()
     }
 
+    /// The photo is part of the draft too, so leaving without Done keeps the old one. Nil removes it.
+    func setPhoto(_ data: Data?) {
+        photo = data
+        updateState()
+    }
+
     /// Applies the draft. Nothing typed here is saved before this, and an invalid field keeps the screen open.
     func save() {
         guard let profile = draft().profile else { return }
@@ -96,6 +107,7 @@ final class ArcProfileViewModel {
             return
         }
         store.updateProfile(profile)
+        store.updateProfilePhoto(photo)
         // Choosing to follow weight is a clear request to see it in Progress.
         if profile.goal == .weight, !store.preferences.isWeightLogEnabled {
             var preferences = store.preferences
@@ -165,7 +177,7 @@ final class ArcProfileViewModel {
         let startingWeight = store.weightEntries.min { $0.date < $1.date }.map {
             String(localized: "Starting weight \(ArcWeightFormatter.weight(kilograms: $0.kilograms, unit: weightUnit)) · first entry, \(ArcDateFormatter.shortDay($0.date))")
         }
-        let hasChanges = draft.profile.map { !Self.isSame($0, original) } ?? true
+        let hasChanges = (draft.profile.map { !Self.isSame($0, original) } ?? true) || photo != originalPhoto
 
         state = State(
             name: name,
@@ -180,6 +192,7 @@ final class ArcProfileViewModel {
             ageError: draft.ageError,
             targetError: draft.targetError,
             startingWeight: startingWeight,
+            photo: photo,
             isValid: draft.profile != nil,
             hasChanges: hasChanges
         )

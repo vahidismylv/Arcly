@@ -9,6 +9,11 @@ nonisolated struct ArcJSONStorage: Sendable {
         case profile
     }
 
+    /// Files kept as raw bytes rather than JSON.
+    enum DataFile: String {
+        case profilePhoto = "profile-photo.jpg"
+    }
+
     private let directory: URL
     private let writeQueue = DispatchQueue(label: "com.arcly.storage", qos: .utility)
 
@@ -28,6 +33,22 @@ nonisolated struct ArcJSONStorage: Sendable {
         let url = url(for: file)
         writeQueue.async {
             try? data.write(to: url, options: .atomic)
+        }
+    }
+
+    func loadData(from file: DataFile) -> Data? {
+        try? Data(contentsOf: directory.appending(path: file.rawValue))
+    }
+
+    /// Nil removes the file.
+    func saveData(_ data: Data?, to file: DataFile) {
+        let url = directory.appending(path: file.rawValue)
+        writeQueue.async {
+            if let data {
+                try? data.write(to: url, options: .atomic)
+            } else {
+                try? FileManager.default.removeItem(at: url)
+            }
         }
     }
 

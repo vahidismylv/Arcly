@@ -22,6 +22,15 @@ final class ArcSettingsViewModel {
     @Published private(set) var state: State
 
     var onOpenSystemSettings: (() -> Void)?
+    var onOpenLanguageSettings: (() -> Void)?
+
+    /// The language the app is showing now, named in that same language.
+    let languageName: String = {
+        let code = Bundle.main.preferredLocalizations.first ?? "en"
+        let locale = Locale(identifier: code)
+        let name = locale.localizedString(forLanguageCode: code) ?? code
+        return name.prefix(1).uppercased(with: locale) + name.dropFirst()
+    }()
     var onShowReminders: (() -> Void)?
     var onShowIntroduction: (() -> Void)?
 
@@ -74,6 +83,10 @@ final class ArcSettingsViewModel {
 
     func openSystemSettings() {
         onOpenSystemSettings?()
+    }
+
+    func openLanguageSettings() {
+        onOpenLanguageSettings?()
     }
 
     // MARK: - State

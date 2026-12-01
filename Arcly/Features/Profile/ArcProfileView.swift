@@ -10,6 +10,8 @@ final class ArcProfileView: UIView {
 
     private let targetSeparator = ArcSeparatorView()
     private let avatarView = ArcAvatarView(diameter: 88)
+    /// Opens a menu to choose or remove the photo; the controller fills the menu.
+    let photoButton = UIButton(type: .system)
     private let startingWeightLabel = UILabel()
     private lazy var targetCard = makeTargetCard()
 
@@ -28,6 +30,13 @@ final class ArcProfileView: UIView {
     func configure(with state: ArcProfileViewModel.State, goals: [ArcProfileGoal]) {
         nameRow.setText(state.name)
         avatarView.setInitial(state.name.trimmingCharacters(in: .whitespacesAndNewlines).first.map { String($0).uppercased() })
+        avatarView.setPhoto(state.photo)
+        var photoConfiguration = photoButton.configuration
+        photoConfiguration?.attributedTitle = AttributedString(
+            state.photo == nil ? String(localized: "Add photo") : String(localized: "Change photo"),
+            attributes: AttributeContainer([.font: ArcFont.text(.subheadline, weight: .semibold)])
+        )
+        photoButton.configuration = photoConfiguration
         heightRow.setText(state.heightText)
         ageRow.setText(state.ageText)
         targetRow.setText(state.targetText)
@@ -58,9 +67,15 @@ final class ArcProfileView: UIView {
         let aboutList = UIStackView(arrangedSubviews: [heightRow, ArcSeparatorView(), ageRow])
         aboutList.axis = .vertical
 
-        let avatarRow = UIStackView(arrangedSubviews: [avatarView])
+        var photoConfiguration = UIButton.Configuration.plain()
+        photoConfiguration.baseForegroundColor = ArcColor.accent
+        photoButton.configuration = photoConfiguration
+        photoButton.showsMenuAsPrimaryAction = true
+
+        let avatarRow = UIStackView(arrangedSubviews: [avatarView, photoButton])
         avatarRow.axis = .vertical
         avatarRow.alignment = .center
+        avatarRow.spacing = ArcSpacing.xs
 
         let stack = UIStackView(arrangedSubviews: [
             avatarRow,

@@ -23,6 +23,7 @@ final class ArcProfileSummaryViewModel {
         var isEmpty: Bool
         var name: String?
         var initial: String?
+        var photo: Data?
         var facts: [Fact]
         var goal: String
         var weight: Weight?
@@ -36,7 +37,7 @@ final class ArcProfileSummaryViewModel {
     var onShowWeightEntries: (() -> Void)?
     var onShowSchedule: (() -> Void)?
 
-    private var cancellable: AnyCancellable?
+    private var cancellables = Set<AnyCancellable>()
 
     init(store: ArcFastStore) {
         state = Self.makeState(
@@ -46,11 +47,20 @@ final class ArcProfileSummaryViewModel {
             schedule: store.schedule
         )
         // @Published emits before the store's properties are assigned, so the emitted values are used directly.
-        cancellable = Publishers.CombineLatest4(store.$profile, store.$preferences, store.$weightEntries, store.$schedule)
+        state.photo = store.profilePhoto
+        Publishers.CombineLatest4(store.$profile, store.$preferences, store.$weightEntries, store.$schedule)
             .dropFirst()
             .sink { [weak self] profile, preferences, entries, schedule in
-                self?.state = Self.makeState(profile: profile, preferences: preferences, entries: entries, schedule: schedule)
+                guard let self else { return }
+                var state = Self.makeState(profile: profile, preferences: preferences, entries: entries, schedule: schedule)
+                state.photo = self.state.photo
+                self.state = state
             }
+            .store(in: &cancellables)
+        store.$profilePhoto
+            .dropFirst()
+            .sink { [weak self] photo in self?.state.photo = photo }
+            .store(in: &cancellables)
     }
 
     func editProfile() { onEditProfile?() }

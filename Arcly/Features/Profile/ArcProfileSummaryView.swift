@@ -38,11 +38,14 @@ final class ArcProfileSummaryView: UIView {
 
     func configure(with state: ArcProfileSummaryViewModel.State) {
         avatarView.setInitial(state.initial)
-        nameLabel.text = state.isEmpty ? String(localized: "Your profile") : (state.name ?? String(localized: "No name yet"))
-        taglineLabel.isHidden = state.isEmpty
-        emptyTextLabel.isHidden = !state.isEmpty
-        fillButton.isHidden = !state.isEmpty
-        editButton.isHidden = state.isEmpty
+        avatarView.setPhoto(state.photo)
+        // A photo alone already makes the profile the user's own, so the empty invitation steps aside.
+        let isEmpty = state.isEmpty && state.photo == nil
+        nameLabel.text = isEmpty ? String(localized: "Your profile") : (state.name ?? String(localized: "No name yet"))
+        taglineLabel.isHidden = isEmpty
+        emptyTextLabel.isHidden = !isEmpty
+        fillButton.isHidden = !isEmpty
+        editButton.isHidden = isEmpty
 
         factsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
         var factViews: [UIView] = []

@@ -22,6 +22,11 @@ final class ArcFastStore {
         didSet { storage.save(profile, to: .profile) }
     }
 
+    /// A small square JPEG chosen by the user. Kept beside the profile so the JSON stays light.
+    @Published private(set) var profilePhoto: Data? {
+        didSet { storage.saveData(profilePhoto, to: .profilePhoto) }
+    }
+
     private let storage: ArcJSONStorage
 
     init(directory: URL) {
@@ -32,6 +37,7 @@ final class ArcFastStore {
         preferences = storage.load(ArcPreferences.self, from: .preferences) ?? .default
         // Installs from before the profile existed have no file; they simply start with an empty one.
         profile = storage.load(ArcProfile.self, from: .profile) ?? .empty
+        profilePhoto = storage.loadData(from: .profilePhoto)
     }
 
     var activeFast: ArcFast? {
@@ -88,6 +94,11 @@ final class ArcFastStore {
 
     func updateProfile(_ profile: ArcProfile) {
         self.profile = profile
+    }
+
+    func updateProfilePhoto(_ photo: Data?) {
+        guard photo != profilePhoto else { return }
+        profilePhoto = photo
     }
 
     var needsOnboarding: Bool {

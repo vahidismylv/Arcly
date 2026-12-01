@@ -3,6 +3,12 @@
   "strings" : {
     "%@ away from the target since your first entry" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İlk qeyddən bəri hədəfdən %@ uzaqlaşıb"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13,6 +19,12 @@
     },
     "%@ of %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -29,6 +41,12 @@
     },
     "%@ of %@ goal" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ hədəfdən %1$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -45,6 +63,12 @@
     },
     "%@ of %@ goal, %@, %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ hədəfdən %1$@, %3$@, %4$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -61,6 +85,12 @@
     },
     "%@ over %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ ərzində %1$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -77,6 +107,12 @@
     },
     "%@ past your goal" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəfdən %@ çox"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -87,6 +123,12 @@
     },
     "%@ since the previous entry" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Əvvəlki qeyddən bəri %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -97,6 +139,12 @@
     },
     "%@ to goal" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəfə %@ qalıb"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -107,6 +155,12 @@
     },
     "%@ · %lld hours of fasting from %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %3$@-dan %2$lld saat aclıq"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -123,6 +177,12 @@
     },
     "%@ · next day" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · növbəti gün"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -133,6 +193,12 @@
     },
     "%@, %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -149,6 +215,12 @@
     },
     "%@: %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -165,6 +237,12 @@
     },
     "%lld days" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld gün"
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -217,6 +295,12 @@
     },
     "%lld days in a row" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ardıcıl %lld gün"
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -269,6 +353,12 @@
     },
     "%lld h fasting · %lld h eating" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld saat aclıq · %2$lld saat qida"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -285,6 +375,12 @@
     },
     "%lld hours" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld saat"
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -337,6 +433,12 @@
     },
     "%lld hours of fasting" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld saat aclıq"
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -389,6 +491,12 @@
     },
     "%lld sessions" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld seans"
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -441,6 +549,12 @@
     },
     "%lld years" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld yaş"
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -493,6 +607,12 @@
     },
     "%lld-hour eating window" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld saatlıq qida pəncərəsi"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -503,6 +623,12 @@
     },
     "%lldh" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -513,6 +639,12 @@
     },
     "%lldh fast · %lldh eat" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld s aclıq · %2$lld s qida"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -529,6 +661,12 @@
     },
     "%lldh fasting · %lldh eating" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld s aclıq · %2$lld s qida"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -545,6 +683,12 @@
     },
     "%lld–%lldh fast" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld–%2$lld s aclıq"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -561,6 +705,12 @@
     },
     "30 days" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 gün"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -571,6 +721,12 @@
     },
     "30 minutes left" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 dəqiqə qalıb"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -581,6 +737,12 @@
     },
     "30 minutes to go" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha 30 dəqiqə"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -591,6 +753,12 @@
     },
     "7 days" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 gün"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -601,6 +769,12 @@
     },
     "<1m" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<1 dəq"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -611,6 +785,12 @@
     },
     "A fast can't be longer than 48 hours." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seans 48 saatdan uzun ola bilməz."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -621,6 +801,12 @@
     },
     "A nickname works too." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ləqəb də olar."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -631,6 +817,12 @@
     },
     "About Arcly" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arcly haqqında"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -641,6 +833,12 @@
     },
     "About you" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sənin haqqında"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -651,6 +849,12 @@
     },
     "Add Fast" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni seans"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -661,6 +865,12 @@
     },
     "Add a little personal touch." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir az şəxsi toxunuş əlavə edək."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -671,6 +881,12 @@
     },
     "Add a missed fast" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buraxılmış seansı əlavə et"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -681,6 +897,12 @@
     },
     "Add a name and a goal if you like. Everything is optional and stays on this device." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstəsən, ad və hədəf əlavə et. Hamısı istəyə bağlıdır və yalnız bu cihazda saxlanır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -689,8 +911,30 @@
         }
       }
     },
+    "Add photo" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto əlavə et"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить фото"
+          }
+        }
+      }
+    },
     "Add your weight to follow how it changes." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dəyişikliyi izləmək üçün çəkini əlavə et."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -701,6 +945,12 @@
     },
     "Age" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaş"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -711,6 +961,12 @@
     },
     "All entries" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bütün qeydlər"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -721,6 +977,12 @@
     },
     "All fields are optional. You can change them later. Arcly doesn't work out schedules, calories or medical advice from them." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bütün sahələr istəyə bağlıdır. Sonra dəyişə bilərsən. Arcly bunlara əsasən rejim, kalori və ya tibbi məsləhət hesablamır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -729,8 +991,30 @@
         }
       }
     },
+    "App" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tətbiq"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложение"
+          }
+        }
+      }
+    },
     "Average" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orta"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -741,6 +1025,12 @@
     },
     "Average %@ · finished sessions only" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orta %@ · yalnız bitmiş seanslar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -751,6 +1041,12 @@
     },
     "Average %@. Goal reached on %lld of %lld days with a fast." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orta %1$@. Seanslı %3$lld günün %2$lld-də hədəfə çatılıb."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -767,6 +1063,12 @@
     },
     "Back" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geri"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -777,6 +1079,12 @@
     },
     "Based on your entries" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qeydlərinə əsasən"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -787,6 +1095,12 @@
     },
     "Build a routine" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejim qurmaq"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -797,6 +1111,12 @@
     },
     "Cancel" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ləğv et"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -805,8 +1125,30 @@
         }
       }
     },
+    "Change photo" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotonu dəyiş"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить фото"
+          }
+        }
+      }
+    },
     "Changes apply from your next fast." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dəyişikliklər növbəti seansdan qüvvəyə minir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -817,6 +1159,12 @@
     },
     "Changes when this fast started." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu seansın başlama vaxtını dəyişir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -827,6 +1175,12 @@
     },
     "Choose a schedule and start your first session." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejim seç və ilk seansına başla."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -835,8 +1189,30 @@
         }
       }
     },
+    "Choose from Library" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qalereyadan seç"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать из медиатеки"
+          }
+        }
+      }
+    },
     "Choose your goal." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəfini seç."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -847,6 +1223,12 @@
     },
     "Choose your rhythm" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejimi seç"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -857,6 +1239,12 @@
     },
     "Close" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağla"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -865,8 +1253,30 @@
         }
       }
     },
+    "Close Arcly and open it again to see the new language." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni dili görmək üçün Arcly-ni bağla və yenidən aç."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрой Arcly и открой снова, чтобы увидеть новый язык."
+          }
+        }
+      }
+    },
     "Collapsed" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yığılıb"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -877,6 +1287,12 @@
     },
     "Continue" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Davam et"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -887,6 +1303,12 @@
     },
     "Current weight" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cari çəki"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -897,6 +1319,12 @@
     },
     "Custom" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fərdi"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -907,6 +1335,12 @@
     },
     "Delete" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sil"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -917,6 +1351,12 @@
     },
     "Delete Entry" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qeydi sil"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -927,6 +1367,12 @@
     },
     "Delete this entry?" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu qeyd silinsin?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -937,6 +1383,12 @@
     },
     "Delete this fast?" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu seans silinsin?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -947,6 +1399,12 @@
     },
     "Discard Changes" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yadda saxlama"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -957,6 +1415,12 @@
     },
     "Done" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hazır"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -967,6 +1431,12 @@
     },
     "Double-tap to clear your goal." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəfi götürmək üçün iki dəfə toxun."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -975,8 +1445,30 @@
         }
       }
     },
+    "Drag the handle to the time your sessions usually begin, for example after dinner." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutacağı adətən başladığın vaxta sürüşdür, məsələn şam yeməyindən sonra."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перетащи ручку на время, когда обычно начинаешь, например после ужина."
+          }
+        }
+      }
+    },
     "Duration" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Müddət"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -987,6 +1479,12 @@
     },
     "Each bar is the longest finished fast that started that day." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hər sütun həmin gün başlayan ən uzun bitmiş seansdır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -997,6 +1495,12 @@
     },
     "Eating" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qida"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1007,6 +1511,12 @@
     },
     "Edit Entry" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qeydi dəyiş"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1017,6 +1527,12 @@
     },
     "Edit Fast" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seansı dəyiş"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1027,6 +1543,12 @@
     },
     "Edit profile" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profili redaktə et"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1037,6 +1559,12 @@
     },
     "End" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1047,6 +1575,12 @@
     },
     "End can't be in the future." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son vaxt gələcəkdə ola bilməz."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1057,6 +1591,12 @@
     },
     "End must be after start." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son vaxt başlanğıcdan sonra olmalıdır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1067,6 +1607,12 @@
     },
     "End session" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seansı bitir"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1077,6 +1623,12 @@
     },
     "End session early?" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seans vaxtından əvvəl bitsin?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1087,6 +1639,12 @@
     },
     "End your fast whenever you're ready" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seansı istədiyin vaxt bitir"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1097,6 +1655,12 @@
     },
     "Ended" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitib"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1107,6 +1671,12 @@
     },
     "Ended early" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaxtından əvvəl bitib"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1117,6 +1687,12 @@
     },
     "Enter a height between %@ and %@." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ilə %2$@ arasında boy daxil et."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1133,6 +1709,12 @@
     },
     "Enter a weight between %@ and %@." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ilə %2$@ arasında çəki daxil et."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1149,6 +1731,12 @@
     },
     "Enter an age between %lld and %lld." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld ilə %2$lld arasında yaş daxil et."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1165,6 +1753,12 @@
     },
     "Every day at your start time" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hər gün başlama vaxtında"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1175,6 +1769,12 @@
     },
     "Example schedule" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejim nümunəsi"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1185,6 +1785,12 @@
     },
     "Expanded" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açılıb"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1195,6 +1801,12 @@
     },
     "Fasting" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aclıq"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1205,6 +1817,12 @@
     },
     "Fasting duration, last %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seansların müddəti, son %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1215,6 +1833,12 @@
     },
     "Fasting from %@ to %@, eating until %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@-dan %2$@-dək aclıq, %3$@-dək qida"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1231,6 +1855,12 @@
     },
     "Fasting goal reached" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seansın hədəfinə çatıldı"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1241,6 +1871,12 @@
     },
     "Fasting hours" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aclıq saatları"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1251,6 +1887,12 @@
     },
     "Fasting protocol" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejim"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1261,6 +1903,12 @@
     },
     "Fasting start" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aclığın başlanğıcı"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1271,6 +1919,12 @@
     },
     "Fasting starts at" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aclıq başlayır"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1281,6 +1935,12 @@
     },
     "Fill in profile" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profili doldur"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1291,6 +1951,12 @@
     },
     "Find your rhythm." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öz ritmini tap."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1301,6 +1967,12 @@
     },
     "Get started" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başla"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1311,6 +1983,12 @@
     },
     "Goal" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəf"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1321,6 +1999,12 @@
     },
     "Goal reached" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəfə çatılıb"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1329,18 +2013,14 @@
         }
       }
     },
-    "Goal reached at" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цель будет достигнута в"
-          }
-        }
-      }
-    },
     "Goal: %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəf: %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1351,6 +2031,12 @@
     },
     "Height" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boy"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1361,6 +2047,12 @@
     },
     "Height and age" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boy və yaş"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1371,6 +2063,12 @@
     },
     "Height and age, optional" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boy və yaş, istəyə bağlı"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1381,6 +2079,12 @@
     },
     "Helpful reminders" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faydalı xatırlatmalar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1391,6 +2095,12 @@
     },
     "Hides the time picker." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaxt seçimini gizlədir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1401,6 +2111,12 @@
     },
     "History" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarixçə"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1411,6 +2127,12 @@
     },
     "History and progress" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarixçə və irəliləyiş"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1421,6 +2143,12 @@
     },
     "I already know fasting" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aclıq haqqında artıq bilirəm"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1431,6 +2159,12 @@
     },
     "In %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ üzrə"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1441,6 +2175,12 @@
     },
     "In progress" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Davam edir"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1451,6 +2191,12 @@
     },
     "In your own rhythm" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öz ritmində"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1461,6 +2207,12 @@
     },
     "Introduction to Arcly" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arcly ilə tanışlıq"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1471,6 +2223,12 @@
     },
     "It all starts with one step." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hər şey bir addımla başlayır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1481,6 +2239,12 @@
     },
     "It will be removed from your history and stats." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarixçədən və statistikadan silinəcək."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1491,6 +2255,12 @@
     },
     "Keep Editing" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redaktəyə davam et"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1501,6 +2271,12 @@
     },
     "Keep Fasting" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seansa davam et"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1511,6 +2287,12 @@
     },
     "Keep an eye on weight" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çəkini izləmək"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1521,6 +2303,12 @@
     },
     "Keep track of your session times" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seans vaxtlarını izləmək"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1529,8 +2317,46 @@
         }
       }
     },
+    "Language" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dil"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык"
+          }
+        }
+      }
+    },
+    "Language saved" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dil yadda saxlanıldı"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык сохранён"
+          }
+        }
+      }
+    },
     "Last %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1541,6 +2367,12 @@
     },
     "Last entry · %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son qeyd · %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1551,6 +2383,12 @@
     },
     "Last session" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son seans"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1561,6 +2399,12 @@
     },
     "Later" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonra"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1571,6 +2415,12 @@
     },
     "Log" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qeyd et"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1581,6 +2431,12 @@
     },
     "Log Weight" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çəkini qeyd et"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1591,6 +2447,12 @@
     },
     "Log first weight" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İlk çəkini qeyd et"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1601,6 +2463,12 @@
     },
     "Log measurements and see how they change. Optional." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ölçmələri qeyd et və dəyişikliyi izlə. İstəyə bağlıdır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1611,6 +2479,12 @@
     },
     "Log weight" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çəkini qeyd et"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1621,6 +2495,12 @@
     },
     "Log your first weight to see how it changes over time." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamanla dəyişikliyi görmək üçün ilk çəkini qeyd et."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1631,6 +2511,12 @@
     },
     "Log your weight and see how it changes" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çəkini qeyd etmək və dəyişikliyi görmək"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1641,6 +2527,12 @@
     },
     "Longest streak" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ən uzun seriya"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1651,6 +2543,12 @@
     },
     "Marks show each fast's own goal." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İşarələr hər seansın öz hədəfini göstərir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1661,6 +2559,12 @@
     },
     "Measured" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ölçülüb"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1671,6 +2575,12 @@
     },
     "Measurement history" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ölçmə tarixçəsi"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1681,6 +2591,12 @@
     },
     "My goal" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəfim"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1691,6 +2607,12 @@
     },
     "My schedule" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejimim"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1701,6 +2623,12 @@
     },
     "Name" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ad"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1711,6 +2639,12 @@
     },
     "Name or nickname" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ad və ya ləqəb"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1721,6 +2655,12 @@
     },
     "Next" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Növbəti"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1731,6 +2671,12 @@
     },
     "Next month" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Növbəti ay"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1741,6 +2687,12 @@
     },
     "Next session" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Növbəti seans"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1751,6 +2703,12 @@
     },
     "Next session planned for %@, %@. You start it yourself." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Növbəti seans %1$@, %2$@ üçün planlaşdırılıb. Seansı özün başladırsan."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1767,6 +2725,12 @@
     },
     "No entries in the last %@." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son %@ ərzində qeyd yoxdur."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1777,6 +2741,12 @@
     },
     "No entries yet. Tap + to log your weight." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hələ qeyd yoxdur. Çəkini qeyd etmək üçün + düyməsinə toxun."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1787,6 +2757,12 @@
     },
     "No entries yet. Your first entry becomes your starting weight." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hələ qeyd yoxdur. İlk qeyd başlanğıc çəkin olacaq."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1797,6 +2773,12 @@
     },
     "No finished fasts in this period" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu dövrdə bitmiş seans yoxdur"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1807,6 +2789,12 @@
     },
     "No finished fasts in this period yet." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu dövrdə hələ bitmiş seans yoxdur."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1817,6 +2805,12 @@
     },
     "No finished fasts yet" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hələ bitmiş seans yoxdur"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1827,6 +2821,12 @@
     },
     "No name yet" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adsız"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1837,6 +2837,12 @@
     },
     "No sessions started on this day." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu gün seans olmayıb."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1847,6 +2853,12 @@
     },
     "Not chosen" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilməyib"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1857,6 +2869,12 @@
     },
     "Not set" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göstərilməyib"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1867,6 +2885,12 @@
     },
     "Notifications" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirişlər"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1877,6 +2901,12 @@
     },
     "Notifications are off" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirişlər söndürülüb"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1887,6 +2917,12 @@
     },
     "Notifications are on" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirişlər yanılıb"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1897,6 +2933,12 @@
     },
     "Notifications not set up" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirişlər tənzimlənməyib"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1907,6 +2949,12 @@
     },
     "Now" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İndi"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1917,6 +2965,12 @@
     },
     "Now %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İndi %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1925,8 +2979,30 @@
         }
       }
     },
+    "OK" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
     "OMAD" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OMAD"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1937,6 +3013,12 @@
     },
     "One entry in this period. Add another to see the line." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu dövrdə bir qeyd var. Xətti görmək üçün daha birini əlavə et."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1947,6 +3029,12 @@
     },
     "Open Settings" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarları aç"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1957,6 +3045,12 @@
     },
     "Opens the editor." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redaktoru açır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1967,6 +3061,12 @@
     },
     "Opens the entry to edit or delete it." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qeydi dəyişmək və ya silmək üçün açır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1977,6 +3077,12 @@
     },
     "Opens your personal details." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şəxsi məlumatları açır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1987,6 +3093,12 @@
     },
     "Opens your schedule." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejimini açır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1997,6 +3109,12 @@
     },
     "Optional" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstəyə bağlı"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2007,6 +3125,12 @@
     },
     "Period" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dövr"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2017,6 +3141,12 @@
     },
     "Personal details" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şəxsi məlumatlar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2027,6 +3157,12 @@
     },
     "Pick a schedule that suits you. Arcly keeps track of the time." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sənə uyğun rejimi seç. Arcly vaxtı izləyir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2037,6 +3173,12 @@
     },
     "Pick a starting schedule. You can change it at any time." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlanğıc rejimi seç. İstənilən vaxt dəyişə bilərsən."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2047,6 +3189,12 @@
     },
     "Pick the rhythm that suits you, then start your first session whenever you're ready." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uyğun ritmi seç və ilk seansına istədiyin vaxt başla."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2055,18 +3203,14 @@
         }
       }
     },
-    "Pick the time your sessions usually begin, for example after dinner." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выбери время, когда обычно начинаешь, например после ужина."
-          }
-        }
-      }
-    },
     "Previous month" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Əvvəlki ay"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2077,6 +3221,12 @@
     },
     "Profile" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2087,6 +3237,12 @@
     },
     "Progress" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İrəliləyiş"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2097,6 +3253,12 @@
     },
     "Protocol" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejim"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2107,6 +3269,12 @@
     },
     "Records a fast for the selected day." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilmiş gün üçün seans əlavə edir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2117,6 +3285,12 @@
     },
     "Reminders" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xatırlatmalar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2127,6 +3301,12 @@
     },
     "Reminders follow the toggles in your schedule." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xatırlatmalar rejimdəki açarlara uyğun işləyir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2135,8 +3315,30 @@
         }
       }
     },
+    "Remove Photo" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotonu sil"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить фото"
+          }
+        }
+      }
+    },
     "Save" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yadda saxla"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2147,6 +3349,12 @@
     },
     "Save and continue" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yadda saxla və davam et"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2157,6 +3365,12 @@
     },
     "Save your changes?" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dəyişikliklər yadda saxlanılsın?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2167,6 +3381,12 @@
     },
     "Schedule" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejim"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2177,6 +3397,12 @@
     },
     "Session timer" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seans taymeri"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2187,6 +3413,12 @@
     },
     "Sessions" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seanslar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2197,6 +3429,12 @@
     },
     "Set your own length" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öz müddətini təyin et"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2207,6 +3445,12 @@
     },
     "Settings" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2217,6 +3461,12 @@
     },
     "Shortly before the goal" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəfdən bir az əvvəl"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2227,6 +3477,12 @@
     },
     "Show weight tracking in Progress" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çəkini «İrəliləyiş»də göstər"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2237,6 +3493,12 @@
     },
     "Shows a time picker." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaxt seçimini göstərir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2247,6 +3509,12 @@
     },
     "Since %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@-dan bəri"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2257,6 +3525,12 @@
     },
     "Since your last session · %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son seansdan bəri · %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2267,6 +3541,12 @@
     },
     "Skips this step. You can fill it in later in your profile." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu addımı ötürür. Sonra profildə doldura bilərsən."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2277,6 +3557,12 @@
     },
     "Some fields need fixing before they can be saved." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yadda saxlamazdan əvvəl bəzi sahələri düzəltmək lazımdır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2287,6 +3573,12 @@
     },
     "Start" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlanğıc"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2297,6 +3589,12 @@
     },
     "Start can't be in the future." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlanğıc gələcəkdə ola bilməz."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2307,6 +3605,12 @@
     },
     "Start session" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seansa başla"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2317,6 +3621,12 @@
     },
     "Start time" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlama vaxtı"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2327,6 +3637,12 @@
     },
     "Started" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlayıb"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2337,6 +3653,12 @@
     },
     "Starting" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlanğıc"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2347,6 +3669,12 @@
     },
     "Starting %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlanğıc %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2357,6 +3685,12 @@
     },
     "Starting weight %@ · first entry, %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlanğıc çəki %1$@ · ilk qeyd, %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2371,8 +3705,36 @@
         }
       }
     },
+    "Starts at %@. Goal at %@." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlanğıc %1$@. Hədəf %2$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Starts at %1$@. Goal at %2$@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начало в %1$@. Цель в %2$@."
+          }
+        }
+      }
+    },
     "Step %lld of %lld" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Addım %1$lld / %2$lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2389,6 +3751,12 @@
     },
     "Summary" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xülasə"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2397,8 +3765,30 @@
         }
       }
     },
+    "Swipe up or down to change the start time." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlama vaxtını dəyişmək üçün yuxarı və ya aşağı sürüşdür."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Смахни вверх или вниз, чтобы изменить время начала."
+          }
+        }
+      }
+    },
     "Target" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəf"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2409,6 +3799,12 @@
     },
     "Target %@" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəf %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2419,6 +3815,12 @@
     },
     "Target %@ · %@ from your latest entry" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəf %1$@ · son qeyddən %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2435,6 +3837,12 @@
     },
     "Target %@ · reached" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəf %@ · çatılıb"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2445,6 +3853,12 @@
     },
     "Target weight" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arzu olunan çəki"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2453,8 +3867,30 @@
         }
       }
     },
+    "The new language applies the next time you open Arcly." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni dil Arcly növbəti dəfə açılanda tətbiq olunacaq."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новый язык применится при следующем запуске Arcly."
+          }
+        }
+      }
+    },
     "The timer starts manually." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taymer əllə başladılır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2465,6 +3901,12 @@
     },
     "This can't be undone." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bunu geri qaytarmaq olmaz."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2475,6 +3917,12 @@
     },
     "This overlaps the fast from %@ to %@." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ – %2$@ seansı ilə üst-üstə düşür."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2491,6 +3939,12 @@
     },
     "This overlaps your current fast, which started %@." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ başlayan cari seansla üst-üstə düşür."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2501,6 +3955,12 @@
     },
     "Time to start fasting" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aclığa başlamaq vaxtıdır"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2511,6 +3971,12 @@
     },
     "Today" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu gün"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2521,6 +3987,12 @@
     },
     "Tomorrow" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabah"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2531,6 +4003,12 @@
     },
     "Track weight" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çəkini izlə"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2541,6 +4019,12 @@
     },
     "Turn on" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yandır"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2551,6 +4035,12 @@
     },
     "Turn on weight tracking" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çəki izləməsini yandır"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2561,6 +4051,12 @@
     },
     "Turn them on in Settings to get reminders about your fasts." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seans xatırlatmaları üçün onları Ayarlarda yandır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2571,6 +4067,12 @@
     },
     "Units" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vahidlər"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2581,6 +4083,12 @@
     },
     "Weight" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çəki"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2591,6 +4099,12 @@
     },
     "Weight Entries" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çəki qeydləri"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2601,6 +4115,12 @@
     },
     "Weight units" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çəki vahidləri"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2611,6 +4131,12 @@
     },
     "What matters to you?" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sənin üçün nə vacibdir?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2621,6 +4147,12 @@
     },
     "What should we call you?" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Səni necə çağıraq?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2631,6 +4163,12 @@
     },
     "When do you usually start?" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adətən nə vaxt başlayırsan?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2641,6 +4179,12 @@
     },
     "When your fast hits its goal" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seans hədəfə çatanda"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2651,6 +4195,12 @@
     },
     "Which rhythm suits you?" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hansı ritm sənə uyğundur?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2661,6 +4211,12 @@
     },
     "Yesterday" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dünən"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2671,6 +4227,12 @@
     },
     "You can change this later in your profile." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bunu sonra profildə dəyişə bilərsən."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2681,6 +4243,12 @@
     },
     "You'll be asked when you start your first fast." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İlk seansa başlayanda soruşulacaq."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2691,6 +4259,12 @@
     },
     "You've completed your %@ fast. Nice work." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ seansını tamamladın. Əla iş."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2701,6 +4275,12 @@
     },
     "You've fasted %@ of your %@ goal. It will be saved as ended early." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ hədəfdən %1$@ keçib. Seans vaxtından əvvəl bitmiş kimi saxlanılacaq."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2717,6 +4297,12 @@
     },
     "Your %@ fast is almost done." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ seansı demək olar ki, bitir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2727,6 +4313,12 @@
     },
     "Your %@ fasting window begins now." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ aclıq pəncərəsi indi başlayır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2737,6 +4329,12 @@
     },
     "Your current fast keeps its %@ goal. Changes apply from your next fast." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cari seans %@ hədəfini saxlayır. Dəyişikliklər növbəti seansdan qüvvəyə minir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2747,6 +4345,12 @@
     },
     "Your current weight changes through your entries. Your starting weight is your first entry." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cari çəki qeydlər vasitəsilə dəyişir. Başlanğıc çəki ilk qeydindir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2757,6 +4361,12 @@
     },
     "Your data stays on this device." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məlumatlar bu cihazda qalır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2767,6 +4377,12 @@
     },
     "Your day" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sənin günün"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2777,6 +4393,12 @@
     },
     "Your first session" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İlk seansın"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2787,6 +4409,12 @@
     },
     "Your goal" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəf"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2797,6 +4425,12 @@
     },
     "Your profile" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sənin profilin"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2807,6 +4441,12 @@
     },
     "Your progress" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sənin irəliləyişin"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2817,6 +4457,12 @@
     },
     "Your rhythm" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sənin ritmin"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2827,6 +4473,12 @@
     },
     "Your sessions will appear here after your first fast." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seanslar ilk seansdan sonra burada görünəcək."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2837,6 +4489,12 @@
     },
     "Your starting point" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlanğıc nöqtən"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2847,6 +4505,12 @@
     },
     "Your target matches your first entry." : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəf ilk qeydinlə eynidir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2857,6 +4521,12 @@
     },
     "Your week" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sənin həftən"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2867,6 +4537,12 @@
     },
     "e.g. 70" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "məs. 70"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2877,6 +4553,12 @@
     },
     "ended early" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vaxtından əvvəl bitib"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2887,6 +4569,12 @@
     },
     "fasting now" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "indi davam edir"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2897,6 +4585,12 @@
     },
     "goal reached" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hədəfə çatılıb"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2907,6 +4601,12 @@
     },
     "hours fasted" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "saat aclıq"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2915,8 +4615,30 @@
         }
       }
     },
+    "iPhone language" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone dili"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как на iPhone"
+          }
+        }
+      }
+    },
     "no fast" : {
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seans yoxdur"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",

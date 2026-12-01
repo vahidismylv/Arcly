@@ -39,6 +39,9 @@ final class ArcOnboardingViewModel {
         var selectedOption: Option
         var customHours: Int
         var startTime: Date
+        var startMinutes: Int
+        var fastingHours: Int
+        var startTimeText: String
         var goalTimeText: String
         var startSummary: String
 
@@ -234,6 +237,11 @@ final class ArcOnboardingViewModel {
         applyProtocol()
     }
 
+    func setStartMinutes(_ minutes: Int) {
+        draft.startTime = ArcTimeOfDay(hour: minutes / 60 % 24, minute: minutes % 60)
+        updateState()
+    }
+
     func setStartTime(_ date: Date) {
         draft.startTime = ArcTimeOfDay(date: date, calendar: calendar)
         updateState()
@@ -284,6 +292,9 @@ final class ArcOnboardingViewModel {
             selectedOption: selectedOption,
             customHours: customHours,
             startTime: startDate,
+            startMinutes: draft.startTime.minutesSinceMidnight,
+            fastingHours: fastingProtocol.fastingHours,
+            startTimeText: ArcDateFormatter.time(startDate),
             goalTimeText: goalTimeText,
             startSummary: String(localized: "\(fastingProtocol.title) · \(fastingProtocol.fastingHours) hours of fasting from \(ArcDateFormatter.time(startDate))"),
             name: draft.name,
@@ -329,7 +340,8 @@ final class ArcOnboardingViewModel {
     private static let placeholderState = State(
         step: .welcome, setupCount: 0, canGoBack: false, primaryTitle: "", canContinue: false,
         example: Example(title: "", fasting: "", eating: "", fastingShare: 0),
-        selectedOption: .custom, customHours: 16, startTime: .distantPast, goalTimeText: "", startSummary: "",
+        selectedOption: .custom, customHours: 16, startTime: .distantPast, startMinutes: 0, fastingHours: 16,
+        startTimeText: "", goalTimeText: "", startSummary: "",
         name: "", weightUnit: .kilograms, weightUnitSymbol: "", heightUnitSymbol: "",
         weightText: "", targetText: "", heightText: "", ageText: "", isBodyExpanded: false
     )

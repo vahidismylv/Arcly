@@ -357,68 +357,55 @@ final class ArcOnboardingWeightView: UIView {
 
 // MARK: - Start time
 
-/// "When do you usually start?": the planned start with the goal time it leads to.
+/// "When do you usually start?": a 24-hour dial with the fasting window drawn on it.
 final class ArcOnboardingStartTimeView: UIView {
-    let picker = UIDatePicker()
+    let dial = ArcDayDialView()
 
-    private let goalLabel = UILabel()
     private let summaryLabel = UILabel()
-    private let horizonView = ArcHorizonView()
-    private var goalCard: UIView?
 
     override init(frame: CGRect) {
         super.init(frame: frame)
 
-        horizonView.heightAnchor.constraint(equalToConstant: 72).isActive = true
-        horizonView.setProgress(0.5, isActive: true, animated: false)
+        let header = makeSetupHeader(
+            title: String(localized: "When do you usually start?"),
+            subtitle: String(localized: "Drag the handle to the time your sessions usually begin, for example after dinner.")
+        )
 
-        let header = UIStackView(arrangedSubviews: [
-            ArcOnboardingText.title(String(localized: "When do you usually start?")),
-            ArcOnboardingText.body(String(localized: "Pick the time your sessions usually begin, for example after dinner."))
+        let side = dial.widthAnchor.constraint(equalToConstant: 300)
+        side.priority = .defaultHigh
+        NSLayoutConstraint.activate([
+            side,
+            dial.heightAnchor.constraint(equalTo: dial.widthAnchor),
+            dial.widthAnchor.constraint(greaterThanOrEqualToConstant: 220)
         ])
-        header.axis = .vertical
-        header.spacing = ArcSpacing.s + 2
+        let dialRow = UIStackView(arrangedSubviews: [dial])
+        dialRow.axis = .vertical
+        dialRow.alignment = .center
 
-        picker.datePickerMode = .time
-        picker.preferredDatePickerStyle = .wheels
-        picker.minuteInterval = 5
-        picker.accessibilityLabel = String(localized: "Start time")
-
-        let goalCaption = UILabel()
-        goalCaption.text = String(localized: "Goal reached at")
-        goalCaption.font = ArcFont.text(.footnote, weight: .medium)
-        goalCaption.textColor = ArcColor.textSecondary
-        goalLabel.font = ArcFont.digits(size: 22, weight: .semibold, relativeTo: .title2)
-        goalLabel.textColor = ArcColor.accent
         summaryLabel.font = ArcFont.text(.footnote)
         summaryLabel.textColor = ArcColor.textSecondary
-        for label in [goalCaption, goalLabel, summaryLabel] {
-            label.numberOfLines = 0
-            label.adjustsFontForContentSizeCategory = true
-        }
+        summaryLabel.textAlignment = .center
+        summaryLabel.numberOfLines = 0
+        summaryLabel.adjustsFontForContentSizeCategory = true
 
-        let goalStack = UIStackView(arrangedSubviews: [goalCaption, goalLabel, summaryLabel])
-        goalStack.axis = .vertical
-        goalStack.spacing = 2
-        let goalCard = ArcCardView(content: goalStack, insets: .compactCard)
-        goalCard.isAccessibilityElement = true
-        goalCard.accessibilityLabel = goalCaption.text
-        self.goalCard = goalCard
+        let legend = UIStackView(arrangedSubviews: [
+            makeLegendItem(color: ArcColor.accent, text: String(localized: "Fasting")),
+            makeLegendItem(color: ArcColor.accent.withAlphaComponent(0.3), text: String(localized: "Eating"))
+        ])
+        legend.spacing = ArcSpacing.l
+        let legendRow = UIStackView(arrangedSubviews: [legend])
+        legendRow.axis = .vertical
+        legendRow.alignment = .center
+        legendRow.isAccessibilityElement = false
+        legendRow.accessibilityElementsHidden = true
 
-        let stack = UIStackView(arrangedSubviews: [horizonView, header, picker, goalCard])
+        let stack = UIStackView(arrangedSubviews: [header, dialRow, legendRow, summaryLabel, makeFlexibleSpacer()])
         stack.axis = .vertical
         stack.spacing = ArcSpacing.l
-        stack.setCustomSpacing(ArcSpacing.m, after: horizonView)
-        stack.setCustomSpacing(ArcSpacing.s, after: picker)
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        addSubview(stack)
-
-        NSLayoutConstraint.activate([
-            stack.topAnchor.constraint(equalTo: topAnchor, constant: ArcSpacing.s),
-            stack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: ArcSpacing.l),
-            stack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -ArcSpacing.l),
-            stack.bottomAnchor.constraint(lessThanOrEqualTo: bottomAnchor, constant: -ArcSpacing.m)
-        ])
+        stack.setCustomSpacing(ArcSpacing.m, after: dialRow)
+        stack.setCustomSpacing(ArcSpacing.s, after: legendRow)
+        dialRow.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true
+        pin(stack, in: self)
     }
 
     @available(*, unavailable)
@@ -427,12 +414,32 @@ final class ArcOnboardingStartTimeView: UIView {
     }
 
     func configure(with state: ArcOnboardingViewModel.State) {
-        // Writing back the same value while the wheel is spinning would make it jump.
-        if picker.date != state.startTime {
-            picker.setDate(state.startTime, animated: false)
-        }
-        goalLabel.text = state.goalTimeText
+        dial.configure(
+            startMinutes: state.startMinutes,
+            fastingHours: state.fastingHours,
+            startText: state.startTimeText,
+            goalText: String(localized: "Goal: \(state.goalTimeText)")
+        )
         summaryLabel.text = state.startSummary
-        goalCard?.accessibilityValue = [state.goalTimeText, state.startSummary].joined(separator: ", ")
+    }
+
+    private func makeLegendItem(color: UIColor, text: String) -> UIView {
+        let dot = UIView()
+        dot.backgroundColor = color
+        dot.layer.cornerRadius = 4
+        dot.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            dot.widthAnchor.constraint(equalToConstant: 16),
+            dot.heightAnchor.constraint(equalToConstant: 8)
+        ])
+        let label = UILabel()
+        label.text = text
+        label.font = ArcFont.text(.caption1)
+        label.textColor = ArcColor.textSecondary
+        label.adjustsFontForContentSizeCategory = true
+        let item = UIStackView(arrangedSubviews: [dot, label])
+        item.spacing = ArcSpacing.s - 2
+        item.alignment = .center
+        return item
     }
 }

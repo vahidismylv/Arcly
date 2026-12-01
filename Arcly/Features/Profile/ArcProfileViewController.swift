@@ -1,4 +1,5 @@
 import Combine
+import PhotosUI
 import UIKit
 
 final class ArcProfileViewController: UIViewController {
@@ -44,6 +45,7 @@ final class ArcProfileViewController: UIViewController {
                 guard let self else { return }
                 contentView.configure(with: state, goals: viewModel.goals)
                 doneButton.isEnabled = state.isValid
+                updatePhotoMenu(hasPhoto: state.photo != nil)
                 navigationController?.interactivePopGestureRecognizer?.isEnabled = !state.hasChanges
             }
             .store(in: &cancellables)
@@ -57,6 +59,36 @@ final class ArcProfileViewController: UIViewController {
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         navigationController?.interactivePopGestureRecognizer?.isEnabled = true
+    }
+
+    // MARK: - Photo
+
+    private func updatePhotoMenu(hasPhoto: Bool) {
+        var actions: [UIMenuElement] = [
+            UIAction(title: String(localized: "Choose from Library"), image: UIImage(systemName: "photo.on.rectangle")) { [weak self] _ in
+                self?.presentPhotoPicker()
+            }
+        ]
+        if hasPhoto {
+            actions.append(UIAction(
+                title: String(localized: "Remove Photo"),
+                image: UIImage(systemName: "trash"),
+                attributes: .destructive
+            ) { [weak self] _ in
+                self?.viewModel.setPhoto(nil)
+            })
+        }
+        contentView.photoButton.menu = UIMenu(children: actions)
+    }
+
+    // The system picker shows only what the user picks, so no photo library permission is needed.
+    private func presentPhotoPicker() {
+        var configuration = PHPickerConfiguration()
+        configuration.filter = .images
+        configuration.selectionLimit = 1
+        let picker = PHPickerViewController(configuration: configuration)
+        picker.delegate = self
+        present(picker, animated: true)
     }
 
     private func leave() {
@@ -107,5 +139,21 @@ final class ArcProfileViewController: UIViewController {
             guard let self else { return }
             update(viewModel, field.text ?? "")
         }, for: [.editingChanged, .editingDidEnd])
+    }
+}
+
+extension ArcProfileViewController: PHPickerViewControllerDelegate {
+    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
+        picker.dismiss(animated: true)
+        guard let provider = results.first?.itemProvider, provider.canLoadObject(ofClass: UIImage.self) else { return }
+        let viewModel = viewModel
+        // The provider calls back on a background queue, so the work hops to the main actor first.
+        provider.loadObject(ofClass: UIImage.self) { @Sendable object, _ in
+            guard let image = object as? UIImage else { return }
+            Task { @MainActor in
+                guard let data = ArcAvatarView.photoData(from: image) else { return }
+                viewModel.setPhoto(data)
+            }
+        }
     }
 }
